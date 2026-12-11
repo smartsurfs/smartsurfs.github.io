@@ -153,6 +153,7 @@ input[type=range]:focus-visible,button:focus-visible,a:focus-visible{outline:2px
 .authors div{background:var(--card);border-radius:20px;padding:22px}
 .authors b{font-family:var(--d);font-size:21px;display:block}
 .authors span{color:var(--mute);font-size:15px}
+.av.jj{object-fit:none;object-position:44% 46%;transform:none;width:88px;height:88px}
 .av{display:flex;align-items:center;justify-content:center;width:88px;height:88px;border-radius:50%;object-fit:cover;margin-bottom:14px;background:linear-gradient(135deg,#0b2a27,#3fd8c6);color:#00110f;font:700 28px var(--d);font-style:normal}
 footer{background:var(--alt);color:var(--mute);font-size:14px}
 footer .in{display:grid;gap:14px}
@@ -546,10 +547,10 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
 <p class="lede" style="margin-top:22px">A comprehensive survey for future wireless networks. It traces the path from optical holography and metamaterials, through the RIS era, to holographic transceivers, with a step-by-step design tutorial, a dedicated chapter on shape-adaptive RHS and AI, prototypes, applications, standards and open problems.</p>
 <div class="hbtn" style="justify-content:flex-start;margin-top:28px"><a class="pill" href="https://arxiv.org/abs/2612.12230">Read on arXiv</a><a class="pill ghost" href="https://arxiv.org/pdf/2612.12230">Download PDF</a></div>
 <div class="authors">
-<div><img class="av" src="images/jalali.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'JJ'}))"><b>Jalal Jalali</b><span>Corresponding author. Centre for Telecommunications Studies, PUC-Rio, and JuliaSpace LLC, Chicago</span></div>
-<div><img class="av" src="images/darabi.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'MD'}))"><b>Mostafa Darabi</b><span>Wireless Communication Research Group, JuliaSpace LLC, Chicago</span></div>
-<div><img class="av" src="images/delamare.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'RL'}))"><b>Rodrigo C. de Lamare</b><span>Centre for Telecommunications Studies, PUC-Rio, Rio de Janeiro</span></div>
-<div><img class="av" src="images/direnzo.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'MR'}))"><b>Marco Di Renzo</b><span>CNRS and CentraleSupélec, Université Paris-Saclay, and King's College London</span></div>
+<div><img class="av" src="images/jalali.jpg" data-alt="https://avatars.githubusercontent.com/u/74960833?s=460" alt="" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.removeAttribute('data-alt');if(this.src.includes('avatars.githubusercontent'))this.classList.add('jj');return}this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'JJ'}))"><b>Jalal Jalali</b><span>Corresponding author. Centre for Telecommunications Studies, PUC-Rio, and JuliaSpace LLC, Chicago</span></div>
+<div><img class="av" src="images/darabi.jpg" alt="" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.removeAttribute('data-alt');if(this.src.includes('avatars.githubusercontent'))this.classList.add('jj');return}this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'MD'}))"><b>Mostafa Darabi</b><span>Wireless Communication Research Group, JuliaSpace LLC, Chicago</span></div>
+<div><img class="av" src="images/delamare.jpg" data-alt="https://www-users.york.ac.uk/~rcdl500/index_arquivos/image002.jpg" alt="" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.removeAttribute('data-alt');if(this.src.includes('avatars.githubusercontent'))this.classList.add('jj');return}this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'RL'}))"><b>Rodrigo C. de Lamare</b><span>Centre for Telecommunications Studies, PUC-Rio, Rio de Janeiro</span></div>
+<div><img class="av" src="images/direnzo.jpg" data-alt="https://www.centralesupelec.fr/sites/default/files/styles/professeur_detail/public/professeurs/researcher-45727-c7515abc26aa.jpg?itok=NkahHa4v" alt="" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.removeAttribute('data-alt');if(this.src.includes('avatars.githubusercontent'))this.classList.add('jj');return}this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'MR'}))"><b>Marco Di Renzo</b><span>CNRS and CentraleSupélec, Université Paris-Saclay, and King's College London</span></div>
 </div>
 </div></div>
 <div class="band"><div class="in">
