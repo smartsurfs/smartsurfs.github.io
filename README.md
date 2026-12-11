@@ -22,7 +22,7 @@ J. Jalali, M. Darabi, R. C. de Lamare and M. Di Renzo, "From Reconfigurable Inte
 
 ## About the site
 
-A single self-contained `index.html` (inline CSS and JavaScript, Google Fonts only). Chapters are routed by URL hash: `#overview`, `#origins`, `#metasurfaces`, `#holography`, `#inside`, `#shape`, `#ai`, `#play`, `#applications`, `#future`, `#paper`.
+A single self-contained `index.html` (inline CSS and JavaScript, Google Fonts only). Chapters are routed by URL hash: `#overview`, `#origins`, `#metasurfaces`, `#holography`, `#inside`, `#shape`, `#ai`, `#play`, `#applications`, `#future`, and `#paper` (the survey page that the Read the survey button opens).
 
 Author photos are read from `images/jalali.jpg`, `images/darabi.jpg`, `images/delamare.jpg` and `images/direnzo.jpg` (square, about 400 px). Until a photo is added, a monogram is shown.
 

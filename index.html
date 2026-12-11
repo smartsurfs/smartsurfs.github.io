@@ -179,9 +179,8 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
 <a href="#play">Play</a>
 <a href="#applications">Applications</a>
 <a href="#future">Future</a>
-<a href="#paper">Paper</a>
 </div>
-<a class="pill" href="https://arxiv.org/abs/2612.12230">Read the survey</a>
+<a class="pill" href="#paper" id="navPaper">Read the survey</a>
 </div></nav>
 
 <main>
@@ -535,14 +534,14 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
 <div class="kick">Open challenges</div>
 <h2>What is still<br>unsolved.</h2>
 <div class="grid g5" id="fut"></div>
-<div class="next"><a href="#applications">‹ Applications</a><a href="#paper">The paper ›</a></div>
+<div class="next"><a href="#applications">‹ Applications</a><a href="#paper">Read the survey ›</a></div>
 </div></div>
 </section>
 
 <!-- ================= PAPER ================= -->
 <section class="page" id="paper">
 <div class="band dark"><div class="in">
-<div class="kick">The survey</div>
+<div class="kick">The survey · arXiv:2612.12230</div>
 <h2 style="max-width:18ch">From Reconfigurable Intelligent Surfaces to Reconfigurable Holographic Surfaces</h2>
 <p class="lede" style="margin-top:22px">A comprehensive survey for future wireless networks. It traces the path from optical holography and metamaterials, through the RIS era, to holographic transceivers, with a step-by-step design tutorial, a dedicated chapter on shape-adaptive RHS and AI, prototypes, applications, standards and open problems.</p>
 <div class="hbtn" style="justify-content:flex-start;margin-top:28px"><a class="pill" href="https://arxiv.org/abs/2612.12230">Read on arXiv</a><a class="pill ghost" href="https://arxiv.org/pdf/2612.12230">Download PDF</a></div>
@@ -568,7 +567,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
 
 <footer class="band"><div class="in">
 <div class="row"><b style="color:var(--ink);font-family:var(--d);font-size:17px">Reconfigurable Holographic Surfaces</b></div>
-<div class="row"><a href="#overview">Overview</a><a href="#origins">Origins</a><a href="#metasurfaces">Metasurfaces</a><a href="#holography">Holography</a><a href="#inside">Inside an RHS</a><a href="#shape">Shape-adaptive</a><a href="#ai">AI</a><a href="#play">Play</a><a href="#applications">Applications</a><a href="#future">Future</a><a href="#paper">Paper</a></div>
+<div class="row"><a href="#overview">Overview</a><a href="#origins">Origins</a><a href="#metasurfaces">Metasurfaces</a><a href="#holography">Holography</a><a href="#inside">Inside an RHS</a><a href="#shape">Shape-adaptive</a><a href="#ai">AI</a><a href="#play">Play</a><a href="#applications">Applications</a><a href="#future">Future</a><a href="#paper">The survey</a></div>
 <p style="margin:0">Interactive figures use simplified models for teaching, such as independent elements and free-space propagation. The survey gives the full analysis. Based on the survey by J. Jalali, M. Darabi, R. C. de Lamare and M. Di Renzo, <a href="https://arxiv.org/abs/2612.12230">arXiv:2612.12230</a>. Supported by FAPESP under Grant 2024/14280-0.</p>
 </div></footer>
 
@@ -1188,7 +1187,7 @@ const pages=$$('.page').map(p=>p.id);
 function route(){
   let h=location.hash.slice(1);if(!pages.includes(h))h='overview';
   $$('.page').forEach(p=>p.classList.toggle('on',p.id===h));
-  $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));
+  $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));$('#navPaper').style.display=h==='paper'?'none':'';
   const cur=$(`#tabs a[href="#${h}"]`);cur&&cur.scrollIntoView({block:'nearest',inline:'nearest'});
   anim.clear();if(hero.game)hero.game.stop();
   if(h==='overview'){hero.scroll();RM?hero.draw(0):anim.add(hero.draw)}
