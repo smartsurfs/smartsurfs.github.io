@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holographic surfaces</title>
+<meta name="claude:search" content="An interactive explainer website for reconfigurable holographic surfaces (RHS), the metasurface antennas that evolved from intelligent reflecting surfaces. A cinematic dark landing page with a scroll-driven 3D surface and beam, then chapters with hands-on demos: beam steering, hologram fringes, leaky waves, beam squint, electronic shape adaptation, a room planner that scores RHS placement and a beam-chasing game. Styled like a premium product launch page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#000000);--alt:light-dark(#f5f5f7,#101012);--card:light-dark(#ffffff,#1c1c1e);
+--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#333336);
+--acc:light-dark(#00857a,#3fd8c6);--acc2:light-dark(#e6f6f4,#0b2a27);
+--d:'Inter Tight','Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--d);margin:0;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(34px,5.4vw,64px);font-weight:700}
+h3{font-size:clamp(22px,2.4vw,28px);font-weight:650;line-height:1.15}
+p{margin:0 0 1em}
+.band{padding-block:clamp(56px,9vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.alt{background:var(--alt)}
+.dark{background:#000;color:#f5f5f7;color-scheme:dark;--ink:#f5f5f7;--mute:#a1a1a6;--line:#333336;--acc:#3fd8c6;--card:#1c1c1e;--alt:#101012}
+.kick{color:var(--acc);font-weight:600;font-size:clamp(17px,1.6vw,21px);margin-bottom:.5em;font-family:var(--d)}
+.lede{font-size:clamp(19px,2vw,24px);line-height:1.4;color:var(--mute);max-width:44ch;font-family:var(--d);font-weight:500;letter-spacing:-.01em}
+.lede b{color:var(--ink);font-weight:600}
+.cen{text-align:center}.cen .lede{margin-inline:auto}
+.prose{max-width:68ch}
+.prose p{color:var(--mute)}.prose p b{color:var(--ink);font-weight:600}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:light-dark(rgba(255,255,255,.78),rgba(22,22,23,.78));backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;height:52px;padding-inline:max(5vw,16px)}
+.brand{font-family:var(--d);font-weight:700;font-size:19px;color:var(--ink);white-space:nowrap;letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;color:var(--mute);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.tabs a:hover{color:var(--ink);text-decoration:none}
+.tabs a[aria-current]{color:var(--ink);font-weight:600}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--acc);color:light-dark(#fff,#00110f);font-weight:600;font-size:16px;border:0;cursor:pointer;font-family:inherit;white-space:nowrap}
+.pill:hover{text-decoration:none;filter:brightness(1.08)}
+.pill.ghost{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+nav .pill{min-height:32px;padding:0 14px;font-size:13px}
+@media(max-width:600px){nav .pill{display:none}}
+.page{display:none}.page.on{display:block}
+/* hero */
+.hero{position:relative;height:250vh;background:#000;color:#f5f5f7}
+.stick{position:sticky;top:52px;height:calc(100vh - 52px);min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+#heroCv{position:absolute;inset:0;width:100%;height:100%}
+.htext{position:relative;z-index:2;text-align:center;padding:clamp(28px,6vh,72px) 16px 0}
+.htext .kick{color:#3fd8c6}
+.htext h1{font-size:clamp(44px,7vw,84px);font-weight:800;letter-spacing:-.035em}
+.htext .lede{color:#a1a1a6;margin:16px auto 22px;max-width:40ch;font-size:clamp(17px,1.7vw,21px)}
+.hbtn{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hbtn .pill{background:#3fd8c6;color:#00110f}.hbtn .ghost{background:transparent;color:#3fd8c6;box-shadow:inset 0 0 0 1.5px #3fd8c6}
+.caps{position:relative;z-index:2;padding-bottom:clamp(18px,4vh,40px)!important;display:flex;justify-content:center;gap:clamp(14px,4vw,56px);padding:0 16px;flex-wrap:wrap}
+.caps div{max-width:240px;font-family:var(--d);font-size:clamp(14px,1.3vw,16px);line-height:1.3;color:#6e6e73;transition:color .5s}
+.caps div b{display:block;font-size:clamp(17px,1.8vw,22px);color:inherit;font-weight:700;letter-spacing:-.02em}
+.caps div.on{color:#f5f5f7}.caps div.on b{color:#3fd8c6}
+/* number band */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:clamp(28px,4vw,48px);margin-top:56px}
+.num b{display:block;font-family:var(--d);font-size:clamp(44px,6vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--acc)}
+.num span{display:block;color:var(--mute);margin-top:10px;font-size:16px;max-width:28ch}
+/* evolution */
+.evo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:48px}
+@media(max-width:900px){.evo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.evo article{background:var(--card);border-radius:22px;padding:22px 20px;display:flex;flex-direction:column;gap:8px}
+.evo svg{width:100%;height:110px;display:block}
+.evo h3{font-size:20px}
+.evo p{font-size:15px;color:var(--mute);margin:0}
+.evo .yr{font-family:var(--d);font-weight:600;color:var(--acc);font-size:15px}
+.evo article.rhs{background:#000;color:#f5f5f7;box-shadow:0 0 0 1.5px #3fd8c6}
+.evo article.rhs p{color:#a1a1a6}.evo article.rhs .yr{color:#3fd8c6}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:48px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:220px;border-radius:24px;padding:28px;background:var(--card);color:var(--ink);transition:transform .3s}
+.tile:hover{text-decoration:none;transform:scale(1.015)}
+.tile h3{font-size:26px}.tile p{color:var(--mute);margin:8px 0 0;font-size:16px}
+.tile .go{color:var(--acc);font-weight:600;font-size:16px}
+.tile.feat{background:#000;color:#f5f5f7;grid-column:span 2}
+.tile.feat p{color:#a1a1a6}.tile.feat .go{color:#3fd8c6}
+@media(max-width:700px){.tile.feat{grid-column:auto}}
+/* compare */
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+@media(max-width:800px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.cmp article{background:var(--card);border-radius:22px;padding:26px}
+.cmp article.me{box-shadow:0 0 0 2px var(--acc)}
+.cmp dl{margin:16px 0 0}.cmp dt{font-size:14px;color:var(--mute);margin-top:14px}.cmp dd{margin:2px 0 0;font-weight:500}
+/* demo frame */
+.demo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:44px;align-items:start}
+.demo.wide{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:880px){.demo,.demo.wide{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#000;border-radius:24px;overflow:hidden;position:relative}
+.stage canvas{display:block;width:100%}
+.ctl{display:flex;flex-direction:column;gap:18px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mute)}
+.ctl label output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:-8px 0 -10px;cursor:pointer}
+input[type=range]:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;background:var(--alt);padding:4px;border-radius:14px}
+.dark .seg,.alt .seg{background:light-dark(#e8e8ed,#2c2c2e)}
+.dark .seg{background:#2c2c2e}
+.seg button{flex:1 1 auto;min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.18);font-weight:600}
+.dark .seg button[aria-pressed=true]{background:#48484a}
+.seg svg{width:18px;height:18px;flex:none}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:12px}
+.read div{background:var(--card);border-radius:16px;padding:14px 16px}
+.alt .read div{background:var(--card)}
+.read b{display:block;font-family:var(--d);font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.read span{font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.chart{width:100%;display:block;height:260px}
+.chart text{fill:var(--mute);font:13px Inter,sans-serif}
+.chart .ax{stroke:var(--line)}
+.cap{font-size:15px;color:var(--mute);margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:44px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px;margin-top:40px;counter-reset:s}
+.steps div{background:var(--card);border-radius:20px;padding:22px}
+.steps b{display:block;font-family:var(--d);font-size:20px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+/* timeline */
+.tl{margin-top:44px;display:grid;gap:0}
+.tl>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.tl b{font-family:var(--d);font-size:26px;color:var(--acc);font-weight:700;letter-spacing:-.02em}
+.tl h3{font-size:19px;margin-bottom:4px}.tl p{margin:0;color:var(--mute);font-size:15px}
+/* bars */
+.bars{display:grid;gap:10px;margin-top:20px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:26px;border-radius:7px;background:var(--line);transition:width .5s}
+.bar i.top{background:var(--acc)}
+.bar em{font-style:normal;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px;margin-top:44px}
+.grid article{background:var(--card);border-radius:22px;padding:26px}
+.grid article p{color:var(--mute);margin:8px 0 0;font-size:16px}
+.grid.g4{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.grid.g5{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.grid svg{width:44px;height:44px;margin-bottom:12px;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pubs{margin-top:36px;display:grid;gap:0}
+.pubs>div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.pubs b{color:var(--acc);font-family:var(--d)}
+.pubs span{color:var(--mute);display:block;font-size:14px}
+.authors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;margin-top:40px}
+.authors div{background:var(--card);border-radius:20px;padding:22px}
+.authors b{font-family:var(--d);font-size:21px;display:block}
+.authors span{color:var(--mute);font-size:15px}
+footer{background:var(--alt);color:var(--mute);font-size:14px}
+footer .in{display:grid;gap:14px}
+footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.next a{font-family:var(--d);font-size:22px;font-weight:650}
+.lab{position:absolute;font:500 13px Inter,sans-serif;color:#a1a1a6;pointer-events:none}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.hero{height:auto}.stick{position:relative;top:0}}
+</style>
+</head>
+<body>
+<nav aria-label="Chapters"><div class="in">
+<a class="brand" href="#overview">RHS</a>
+<div class="tabs" id="tabs">
+<a href="#overview">Overview</a>
+<a href="#origins">Origins</a>
+<a href="#metasurfaces">Metasurfaces</a>
+<a href="#holography">Holography</a>
+<a href="#inside">Inside an RHS</a>
+<a href="#shape">Shape-adaptive</a>
+<a href="#ai">AI</a>
+<a href="#play">Play</a>
+<a href="#applications">Applications</a>
+<a href="#future">Future</a>
+<a href="#paper">Paper</a>
+</div>
+<a class="pill" href="#paper">Read the survey</a>
+</div></nav>
+
+<main>
+<!-- ================= OVERVIEW ================= -->
+<section class="page" id="overview">
+<div class="hero" id="hero"><div class="stick">
+<canvas id="heroCv" aria-label="A flat surface of thousands of glowing elements sends out a steerable radio beam"></canvas>
+<div class="htext">
+<div class="kick">Reconfigurable Holographic Surfaces</div>
+<h1>Radio, written like light.</h1>
+<p class="lede">A thin surface of thousands of tiny elements that draws its own radio beams with a hologram.</p>
+<div class="hbtn"><a class="pill" href="#holography">See how it works</a><a class="pill ghost" href="#shape">Try shape adaptation</a></div>
+</div>
+<div class="caps" id="caps">
+<div class="on"><b>Thousands of elements.</b>Each one a switch smaller than a quarter wavelength.</div>
+<div><b>A handful of radio chains.</b>Feeds inside the surface replace costly phase shifters.</div>
+<div><b>One hologram per beam.</b>Point the beam by rewriting the pattern. Move the pointer to steer.</div>
+</div>
+</div></div>
+
+<div class="band dark"><div class="in cen">
+<h2>From the walls<br>into the radio itself.</h2>
+<p class="lede" style="margin-top:22px">For years, smart surfaces were mirrors on walls that bent signals around corners. The next step puts the surface where the wave is strongest: <b>inside the transmitter.</b> That is the reconfigurable holographic surface.</p>
+<div class="nums">
+<div class="num"><b>3,600</b><span>elements on a 10 by 10 wavelength panel, driven by just 4 feeds in the survey's case study</span></div>
+<div class="num"><b>λ/6</b><span>element spacing, so the surface behaves almost like a continuous aperture</span></div>
+<div class="num"><b>97%</b><span>of the best possible rate, reached by checking only the AI's first choice of shape</span></div>
+<div class="num"><b>0</b><span>moving parts. Shape adaptation is fully electronic</span></div>
+</div>
+</div></div>
+
+<div class="band alt"><div class="in">
+<div class="kick">The evolution</div>
+<h2>Five ideas,<br>one direction.</h2>
+<p class="lede" style="margin-top:20px">Each generation of hardware asked the same question: how do we build a huge antenna without a huge bill for power and electronics?</p>
+<div class="evo" id="evo"></div>
+</div></div>
+
+<div class="band"><div class="in">
+<div class="kick">Side by side</div>
+<h2>Same goal. Different place,<br>different physics.</h2>
+<div class="cmp">
+<article><h3>Phased array</h3><dl><dt>Where it sits</dt><dd>At the transmitter</dd><dt>What it controls</dt><dd>The phase of every antenna, with phase shifters</dd><dt>Radio chains</dt><dd>Many. Cost and power grow with size</dd><dt>Best at</dt><dd>Precise beams when budget allows</dd></dl></article>
+<article><h3>Intelligent surface (RIS)</h3><dl><dt>Where it sits</dt><dd>On walls and buildings, between transmitter and user</dd><dt>What it controls</dt><dd>How each element reflects an incoming wave</dd><dt>Radio chains</dt><dd>None on the surface itself</dd><dt>Catch</dt><dd>The signal crosses two lossy hops, so the surface must be large</dd></dl></article>
+<article class="me"><h3>Holographic surface (RHS)</h3><dl><dt>Where it sits</dt><dd>It is the transmitter's antenna</dd><dt>What it controls</dt><dd>How strongly each element leaks a guided wave into the air</dd><dt>Radio chains</dt><dd>One per feed, a handful for thousands of elements</dd><dt>Best at</dt><dd>Large, low-power apertures for 6G, satellites and drones</dd></dl></article>
+</div>
+</div></div>
+
+<div class="band alt"><div class="in">
+<div class="kick">Explore the chapters</div>
+<h2>Learn it by playing with it.</h2>
+<div class="tiles">
+<a class="tile feat" href="#shape"><div><h3>Shape-adaptive RHS</h3><p>The same flat panel takes the form of a rectangle, an L, a U or a ring, just by choosing which elements radiate. Draw your own shape and watch the beam change.</p></div><span class="go">Shape the beam ›</span></a>
+<a class="tile feat" href="#play"><div><h3>Play: design a room, chase the beam</h3><p>Drop an RHS into an office, add a reflector, and watch coverage and rates respond. Then take control of a shape-adaptive panel and keep moving users connected for 40 seconds.</p></div><span class="go">Play now ›</span></a>
+<a class="tile" href="#origins"><div><h3>Origins</h3><p>From Gabor's hologram in 1948 to smart walls and why they hit a limit.</p></div><span class="go">Start the story ›</span></a>
+<a class="tile" href="#metasurfaces"><div><h3>Metasurfaces</h3><p>Bend a reflection to any angle by programming a phase staircase.</p></div><span class="go">Steer a wave ›</span></a>
+<a class="tile" href="#holography"><div><h3>Holography</h3><p>Two waves interfere and the fringes become the antenna's instructions.</p></div><span class="go">Write a hologram ›</span></a>
+<a class="tile" href="#inside"><div><h3>Inside an RHS</h3><p>Feeds, guided waves and elements that let just enough energy escape.</p></div><span class="go">Open it up ›</span></a>
+<a class="tile" href="#ai"><div><h3>AI that picks the shape</h3><p>Checking one or two AI suggestions instead of every shape.</p></div><span class="go">Meet the loop ›</span></a>
+<a class="tile" href="#applications"><div><h3>Applications</h3><p>Sensing, satellites, drones, power transfer, security and more.</p></div><span class="go">See where it goes ›</span></a>
+<a class="tile" href="#future"><div><h3>The road ahead</h3><p>Standards, open problems and what comes next.</p></div><span class="go">Look forward ›</span></a>
+</div>
+</div></div>
+</section>
+
+<!-- ================= ORIGINS ================= -->
+<section class="page" id="origins">
+<div class="band dark"><div class="in">
+<div class="kick">Origins</div>
+<h2>Three roots,<br>one surface.</h2>
+<p class="lede" style="margin-top:22px">Holographic surfaces grew from <b>optics</b>, from <b>metamaterial physics</b> and from <b>wireless theory</b>. Here is how the threads came together.</p>
+<div class="tl" id="tl"></div>
+</div></div>
+
+<div class="band"><div class="in">
+<div class="kick">Why smart walls hit a limit</div>
+<h2>Two hops.<br>Multiplied losses.</h2>
+<div class="two">
+<div class="prose"><p>A reconfigurable intelligent surface (RIS) is a passive mirror you can program. It uses almost no power, but the signal must first travel from the transmitter to the surface and then from the surface to the user. <b>The losses of the two hops multiply.</b></p><p>Slide the surface along the wall. The received power is highest when the surface sits right next to the transmitter or right next to the user, and weakest in the middle. This is why a surface in the middle of a link must be very large before it beats a simple relay.</p><p>The lesson behind the holographic surface follows directly: <b>put the surface where the wave is strongest, at the transmitter itself.</b></p></div>
+<div><div class="stage"><canvas id="plCv" style="height:300px"></canvas></div>
+<div class="ctl" style="margin-top:18px"><label for="plX">Surface position along the wall<output id="plXo"></output></label><input type="range" id="plX" min="1" max="99" value="50">
+<div class="read"><div><b id="plR">0 dB</b><span>received power vs the best spot</span></div><div><b id="plD">50 m</b><span>distance to the transmitter</span></div></div>
+<p class="note">Teaching model: free-space far field, transmitter and user 100 m apart, wall 5 m from the line between them.</p></div></div>
+</div>
+<div class="next"><a href="#overview">‹ Overview</a><a href="#metasurfaces">Metasurfaces ›</a></div>
+</div></div>
+</section>
+
+<!-- ================= METASURFACES ================= -->
+<section class="page" id="metasurfaces">
+<div class="band"><div class="in">
+<div class="kick">Metasurfaces</div>
+<h2>Bend a reflection<br>with software.</h2>
+<p class="lede" style="margin-top:22px">A metasurface is a thin sheet of <b>meta-atoms</b>, scatterers smaller than the wavelength. A diode or varactor in each one changes the phase of the wave it sends back. Program a steady phase staircase across the sheet and the reflected wave leaves at a new angle.</p>
+<div class="demo">
+<div><div class="stage"><canvas id="snCv" style="aspect-ratio:16/10"></canvas></div>
+<p class="cap">Live wave field above a 40-element surface spaced a quarter wavelength apart. The dashed line shows where the beam goes, the faint line where an ordinary mirror would send it.</p></div>
+<div class="ctl">
+<label for="snPh">Phase step per element<output id="snPho"></output></label><input type="range" id="snPh" min="-60" max="60" value="20">
+<label for="snIn">Incoming angle<output id="snIno"></output></label><input type="range" id="snIn" min="-50" max="50" value="-20">
+<div><label style="margin-bottom:8px">Control resolution</label><div class="seg" id="snB"><button data-v="0" aria-pressed="true">Continuous</button><button data-v="2">2-bit</button><button data-v="1">1-bit</button></div></div>
+<div class="read"><div><b id="snOut">0°</b><span>beam leaves at</span></div><div><b id="snMir">0°</b><span>a mirror would give</span></div></div>
+<p class="note" id="snMsg">Try 1-bit: with only two states, a mirror-image twin beam appears.</p>
+</div></div>
+</div></div>
+
+<div class="band alt"><div class="in">
+<h2>What is inside<br>a meta-atom.</h2>
+<div class="grid g4">
+<article><svg viewBox="0 0 44 44"><rect x="6" y="6" width="32" height="32" rx="3"/><rect x="14" y="14" width="16" height="16" rx="1"/></svg><h3>A resonant patch</h3><p>A small metal shape over a ground plane. It behaves like a tiny tuned circuit, so its reflection depends strongly on frequency near resonance.</p></article>
+<article><svg viewBox="0 0 44 44"><path d="M6 22h12M26 22h12M18 14v16l8-8z"/><path d="M26 14v16"/></svg><h3>A tuning element</h3><p>PIN diodes switch between states, varactors tune continuously, and liquid crystals or MEMS take over at higher frequencies.</p></article>
+<article><svg viewBox="0 0 44 44"><rect x="6" y="10" width="32" height="24" rx="3"/><path d="M12 18h4M12 26h4M20 18h12M20 26h8"/></svg><h3>A digital controller</h3><p>An FPGA writes a code to every element. Since 2014, coding and space-time coding metasurfaces have turned this into a programmable radio component.</p></article>
+<article><svg viewBox="0 0 44 44"><path d="M6 30c6-12 10-12 16 0s10 12 16 0"/><path d="M6 14h32"/></svg><h3>Many modes</h3><p>Reflect, transmit, absorb, amplify, or stack layers to process the wave. These variants became STAR surfaces, active RIS, BD-RIS and stacked metasurfaces.</p></article>
+</div>
+<div class="next"><a href="#origins">‹ Origins</a><a href="#holography">Holography ›</a></div>
+</div></div>
+</section>
+
+<!-- ================= HOLOGRAPHY ================= -->
+<section class="page" id="holography">
+<div class="band dark"><div class="in">
+<div class="kick">Holography</div>
+<h2>Interfere two waves.<br>Keep the fringes.</h2>
+<p class="lede" style="margin-top:22px">In 1948 Dennis Gabor recorded a light wave as the interference between an <b>object wave</b> and a <b>reference wave</b>. An RHS does the same with radio. The feed's guided wave is the reference, the beam you want is the object, and the fringes tell each element how strongly to radiate.</p>
+<div class="demo">
+<div><div class="stage"><canvas id="hoCv" style="aspect-ratio:1/1;cursor:crosshair"></canvas></div>
+<p class="cap">Hologram of a 64 by 64 element surface. Bright elements radiate strongly, dark ones barely leak. Tap anywhere on the surface to move the feed.</p></div>
+<div class="ctl">
+<label for="hoT">Beam elevation<output id="hoTo"></output></label><input type="range" id="hoT" min="0" max="60" value="30">
+<label for="hoP">Beam azimuth<output id="hoPo"></output></label><input type="range" id="hoP" min="0" max="355" step="5" value="0">
+<div><label style="margin-bottom:8px">Element amplitude</label><div class="seg" id="hoB"><button data-v="0" aria-pressed="true">Continuous</button><button data-v="1">On or off (1-bit)</button></div></div>
+<div class="read"><div><b>m = ½(1 + cos Δ)</b><span>each element's radiation amplitude, where Δ is the phase gap between object and reference waves</span></div></div>
+<p class="note">Notice that the elements never change phase. The phase comes for free from the guided wave. They only choose how much of it to let out.</p>
+</div></div>
+</div></div>
+
+<div class="band"><div class="in">
+<div class="kick">Does it really make a beam?</div>
+<h2>A hologram that matches<br>a phased array.</h2>
+<div class="demo">
+<div><svg class="chart" id="bpCv" style="height:300px"></svg>
+<div class="legend"><span><i style="background:var(--acc)"></i>Holographic surface, 80 elements</span><span><i style="background:var(--mute)"></i>Ideal phased array, 32 antennas, same size</span></div></div>
+<div class="ctl">
+<label for="bpT">Target angle<output id="bpTo"></output></label><input type="range" id="bpT" min="-60" max="60" value="30">
+<div class="seg" id="bpB"><button data-v="0" aria-pressed="true">Continuous</button><button data-v="1">1-bit</button></div>
+<div class="prose"><p>A 16-wavelength surface fed from one edge, elements one fifth of a wavelength apart, substrate permittivity 3. <b>The main beam lands exactly where the phased array puts it,</b> with no phase shifters at all. Switching to on/off elements keeps the beam and raises a few sidelobes.</p><p>Steer toward the feed side and the fringes get tighter. Their period is set by the mismatch between the guided wave and the beam you ask for.</p></div>
+</div></div>
+<div class="steps">
+<div><b>Reference wave</b><p>A feed launches a wave that travels inside the surface. Its phase at each element is set by the distance from the feed.</p></div>
+<div><b>Object wave</b><p>The beam we want, a plane wave leaving in the target direction, defines the phase each element should have.</p></div>
+<div><b>Interference</b><p>Their phase difference becomes a fringe pattern of radiation amplitudes between 0 and 1.</p></div>
+<div><b>Reconstruction</b><p>The reference wave lights up the fringes and the beam forms, as when a laser lights up a hologram.</p></div>
+</div>
+<div class="next"><a href="#metasurfaces">‹ Metasurfaces</a><a href="#inside">Inside an RHS ›</a></div>
+</div></div>
+</section>
+
+<!-- ================= INSIDE ================= -->
+<section class="page" id="inside">
+<div class="band"><div class="in">
+<div class="kick">Inside an RHS</div>
+<h2>A wave that leaks<br>exactly as told.</h2>
+<p class="lede" style="margin-top:22px">Three layers: <b>feeds</b> at the edge, each tied to one radio chain; a <b>waveguide</b> in the substrate that carries the reference wave; and <b>meta-elements</b> on top that each leak a programmable share of it into the air.</p>
+<div class="demo">
+<div><div class="stage"><canvas id="lkCv" style="aspect-ratio:16/9"></canvas></div>
+<p class="cap">Side view of a 16-wavelength surface writing a beam at 30°. The guided wave enters from the feed on the left, shrinks as elements let energy out, and whatever is left ends in a load on the right.</p></div>
+<div class="ctl">
+<label for="lkK">Coupling strength per element<output id="lkKo"></output></label><input type="range" id="lkK" min="0" max="100" value="45">
+<div class="seg" id="lkT"><button data-v="0" aria-pressed="true">Uniform hologram</button><button data-v="1">Tapered hologram</button></div>
+<div class="read"><div><b id="lkR">0%</b><span>radiated into the beam</span></div><div><b id="lkL">0%</b><span>lost in the load</span></div><div><b id="lkW">0°</b><span>beam width</span></div></div>
+<p class="note" id="lkMsg"></p>
+</div></div>
+</div></div>
+
+<div class="band alt"><div class="in">
+<div class="kick">Beam squint</div>
+<h2>Change the frequency,<br>the beam moves.</h2>
+<div class="demo">
+<div><svg class="chart" id="sqCv" style="height:300px"></svg>
+<div class="legend"><span><i style="background:var(--acc)"></i>Holographic surface</span><span><i style="background:var(--mute)"></i>Phase shifters</span><span><i style="background:var(--line)"></i>True time delay</span></div></div>
+<div class="ctl">
+<div class="seg" id="sqA"><button data-v="0" aria-pressed="true">Broadside beam</button><button data-v="30">Beam at 30°</button></div>
+<label for="sqF">Frequency change<output id="sqFo"></output></label><input type="range" id="sqF" min="-50" max="50" value="20">
+<div class="read"><div><b id="sqR">0°</b><span>RHS beam</span></div><div><b id="sqP">0°</b><span>phase shifters</span></div></div>
+<p class="note">A holographic pattern is fixed in space, so its beam drifts with frequency, about 1° per percent even at broadside. Wideband RHS designs must plan for it.</p>
+</div></div>
+</div></div>
+
+<div class="band"><div class="in">
+<div class="kick">Where surfaces live</div>
+<h2>Flat, curved,<br>or on the move.</h2>
+<div class="grid">
+<article><svg viewBox="0 0 44 44"><rect x="8" y="6" width="28" height="32" rx="2"/><path d="M14 12h4M22 12h4M30 12h0M14 20h4M22 20h4M14 28h4M22 28h4"/></svg><h3>Walls and facades</h3><p>Classic RIS placement. A reflective panel redirects mmWave signals around buildings and into dead zones.</p></article>
+<article><svg viewBox="0 0 44 44"><rect x="8" y="8" width="28" height="28" rx="2"/><path d="M8 22h28M22 8v28"/></svg><h3>Windows and glass</h3><p>Transparent and transmissive surfaces pass signals indoors while also reflecting, serving both sides at once.</p></article>
+<article><svg viewBox="0 0 44 44"><ellipse cx="22" cy="10" rx="8" ry="3"/><path d="M14 10v24M30 10v24"/><ellipse cx="22" cy="34" rx="8" ry="3"/></svg><h3>Poles and cylinders</h3><p>Conformal surfaces wrap around a pole for 360° coverage. A window of elements on the curve can be switched on toward each user.</p></article>
+<article><svg viewBox="0 0 44 44"><rect x="10" y="8" width="24" height="20" rx="2"/><path d="M22 28v8M14 36h16M6 18h4"/></svg><h3>Base stations</h3><p>The RHS becomes the transmit antenna, with feeds at the panel edge and a small digital precoder behind them.</p></article>
+<article><svg viewBox="0 0 44 44"><rect x="14" y="16" width="16" height="12" rx="1"/><path d="M14 22H4M30 22h10M4 18v8M40 18v8"/></svg><h3>Satellites and terminals</h3><p>Flat holographic panels already ship as satellite terminals, proof that the hardware can be built at scale.</p></article>
+<article><svg viewBox="0 0 44 44"><path d="M16 22h12M10 14l6 8-6 8M34 14l-6 8 6 8"/><circle cx="10" cy="12" r="4"/><circle cx="34" cy="12" r="4"/><circle cx="10" cy="32" r="4"/><circle cx="34" cy="32" r="4"/></svg><h3>Drones</h3><p>Light RHS panels on small UAVs steer beams and harvest energy to stretch tight power budgets.</p></article>
+</div>
+<div class="next"><a href="#holography">‹ Holography</a><a href="#shape">Shape-adaptive ›</a></div>
+</div></div>
+</section>
+
+<!-- ================= SHAPE ================= -->
+<section class="page" id="shape">
+<div class="band dark"><div class="in">
+<div class="kick">Shape-adaptive RHS</div>
+<h2>One flat panel.<br>Any shape you need.</h2>
+<p class="lede" style="margin-top:22px">Every surface so far uses its whole area all the time. A shape-adaptive RHS treats the <b>shape of the radiating area</b> as something to control. The panel never bends or folds. A low-power switching network simply decides <b>which elements radiate</b>, and the same hardware becomes a rectangle, a strip, an L, a U or a ring.</p>
+<div class="demo">
+<div><div class="stage" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;background:#1c1c1e">
+<div style="background:#000;position:relative"><canvas id="shM" style="aspect-ratio:1/1;cursor:pointer;touch-action:none"></canvas><span class="lab" style="left:12px;top:8px">Active elements</span></div>
+<div style="background:#000;position:relative"><canvas id="shP" style="aspect-ratio:1/1"></canvas><span class="lab" style="left:12px;top:8px">Beam pattern</span></div>
+</div>
+<p class="cap">Left: a 10 by 10 wavelength panel with 3,600 elements spaced λ/6, fed from the middle of its left edge. Right: the radiation pattern over all directions, brightest at the beam. Pick a shape, or draw on the panel to make your own. The cross marks straight out from the panel and the circle edge is the horizon.</p></div>
+<div class="ctl">
+<div class="seg" id="shS"></div>
+<label for="shT">Beam elevation<output id="shTo"></output></label><input type="range" id="shT" min="0" max="50" value="20">
+<label for="shA">Beam azimuth<output id="shAo"></output></label><input type="range" id="shA" min="0" max="355" step="5" value="0">
+<div class="read"><div><b id="shN">900</b><span>active elements</span></div><div><b id="shG">0 dB</b><span>peak gain vs full panel</span></div><div><b id="shW">0°</b><span>beam width, across and along</span></div></div>
+<p class="note" id="shMsg"></p>
+</div></div>
+</div></div>
+
+<div class="band"><div class="in">
+<h2>What the shape<br>does to the beam.</h2>
+<div class="grid g4">
+<article><h3>Gain follows the count</h3><p>Switching on a quarter of the elements costs about 6 dB of peak gain for any compact or connected shape. Only periodic stripes lose more, because grating lobes steal power.</p></article>
+<article><h3>Width follows extent</h3><p>A beam is narrow along the direction where the active area is long. A strip resolves users along its length but not across it.</p></article>
+<article><h3>Spread shapes trade sidelobes</h3><p>L and U shapes keep the narrow beam of the full panel with a quarter of the elements, but their arms leave cross-shaped ridges in the pattern.</p></article>
+<article><h3>Stripes make grating lobes</h3><p>Periodic stripes create extra beams. Harmful when they hit the wrong user, useful when several directions must be served at once.</p></article>
+</div>
+</div></div>
+
+<div class="band alt"><div class="in">
+<div class="kick">Which shape wins?</div>
+<h2>It depends on<br>where the users are.</h2>
+<div class="two">
+<div class="prose"><p>In the survey's case study, a 10λ panel with four feeds serves four users with only 900 of its 3,600 elements switched on. For thousands of random user drops, every one of 11 shapes is tested, and the best one is recorded.</p><p><b>Users along a street</b> favour strips and diagonal bands aligned with them. <b>Hotspots</b> favour rings and U shapes, whose wide outline separates close users. <b>Spread-out users</b> favour compact rectangles and strips with a clean main lobe.</p>
+<div class="seg" id="wnS" style="margin-top:16px"><button data-v="line" aria-pressed="true">Users in a line</button><button data-v="hotspot">Hotspot</button><button data-v="spread">Spread out</button></div></div>
+<div><div class="bars" id="wnB"></div><p class="note">Share of user drops in which each shape gives the highest sum rate, at 0 dB SNR.</p></div>
+</div>
+<div class="next"><a href="#inside">‹ Inside an RHS</a><a href="#ai">AI ›</a></div>
+</div></div>
+</section>
+
+<!-- ================= AI ================= -->
+<section class="page" id="ai">
+<div class="band"><div class="in">
+<div class="kick">AI for shape control</div>
+<h2>Don't test every shape.<br>Ask, then check.</h2>
+<p class="lede" style="margin-top:22px">Picking the best shape exactly needs one full beamforming design per shape. With 11 shapes and several surfaces choosing together, the count explodes. AI ranks the shapes from cheap inputs, and the exact design checks only the top few. <b>A wrong guess costs a little rate, never a broken configuration.</b></p>
+<div class="steps">
+<div><b>Observe</b><p>User positions, long-term channel statistics or a blockage map. Cheap to collect.</p></div>
+<div><b>Score</b><p>A small neural network predicts how well every shape in the codebook would do.</p></div>
+<div><b>Check top k</b><p>The model-based optimizer runs only for the best few candidates and picks the winner.</p></div>
+<div><b>Track</b><p>On a fast timescale, the hologram and precoder follow the channel for the chosen shape.</p></div>
+<div><b>Learn</b><p>Labels come from a simulator or digital twin, from measured rates, or from federated updates.</p></div>
+</div>
+</div></div>
+
+<div class="band dark"><div class="in">
+<h2>One or two guesses<br>are enough.</h2>
+<div class="demo">
+<div><svg class="chart" id="akCv" style="height:300px"></svg>
+<div class="legend"><span><i style="background:var(--acc)"></i>Physics-informed features</span><span><i style="background:var(--mute)"></i>Positions only</span></div></div>
+<div class="ctl">
+<label for="akK">Shapes checked exactly<output id="akKo"></output></label><input type="range" id="akK" min="1" max="11" value="1">
+<div class="read"><div><b id="akP">97.0%</b><span>of the best rate, physics-informed</span></div><div><b id="akG">93.2%</b><span>positions only</span></div></div>
+<div class="prose"><p>The physics-informed model also sees a cheap number per shape: how well that shape separates the users' signals. That single hint lifts the first guess from 93% to 97% of the exhaustive-search rate, and two guesses reach 99%.</p></div>
+</div></div>
+</div></div>
+
+<div class="band alt"><div class="in">
+<div class="kick">The cost of searching</div>
+<h2>Why exhaustive search<br>cannot keep up.</h2>
+<div class="two">
+<div class="ctl">
+<label for="cxR">Surfaces choosing their shapes together<output id="cxRo"></output></label><input type="range" id="cxR" min="1" max="6" value="4">
+<div class="bars" id="cxB"></div>
+<p class="note">Exhaustive search runs one design per combination of 11 shapes. The AI-assisted loop runs one design per checked candidate (two here). Log scale.</p>
+</div>
+<div class="grid" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))">
+<article><h3>Supervised nets</h3><p>MLPs and CNNs map user configurations to per-shape rates, trained offline.</p></article>
+<article><h3>Graph networks</h3><p>Scale to many surfaces and users with one model.</p></article>
+<article><h3>Reinforcement learning</h3><p>Learns shape policies under mobility, and can even learn the codebook.</p></article>
+<article><h3>Digital twins</h3><p>Generate site-specific training data and test decisions before they go on air.</p></article>
+</div>
+</div>
+<div class="next"><a href="#shape">‹ Shape-adaptive</a><a href="#play">Play ›</a></div>
+</div></div>
+</section>
+
+<!-- ================= PLAY ================= -->
+<section class="page" id="play">
+<div class="band dark"><div class="in">
+<div class="kick">Play: design a room</div>
+<h2>Put an RHS in the room.<br>Watch the numbers move.</h2>
+<p class="lede" style="margin-top:22px">A 20 by 12 metre office at 28 GHz, with concrete walls, a glass meeting room and metal shelving. <b>Drag the RHS</b> to any spot, turn it, pick a panel size, and add a reflecting RIS on a wall if a user is stuck in a shadow. Coverage and rates update instantly.</p>
+<div class="demo wide">
+<div><div class="stage"><canvas id="rmCv" style="aspect-ratio:20/12;touch-action:none;cursor:grab"></canvas></div>
+<div class="legend"><span><i style="background:#3fd8c6"></i>RHS access point (arrow shows where it faces)</span><span><i style="background:#ffb870"></i>RIS reflector</span><span><i style="background:#8a8a8e"></i>Concrete</span><span><i style="background:#7fb7ff"></i>Glass</span><span><i style="background:#4a4a4e"></i>Metal shelves</span></div>
+<p class="cap">Drag the RHS, the RIS and the four users. Brighter floor means a stronger signal, dark red means no usable link.</p></div>
+<div class="ctl">
+<label for="rmA">RHS facing<output id="rmAo"></output></label><input type="range" id="rmA" min="0" max="355" step="5" value="270">
+<div><label style="margin-bottom:8px">Panel size</label><div class="seg" id="rmN"><button data-v="900">Small</button><button data-v="3600" aria-pressed="true">Medium</button><button data-v="14400">Large</button></div></div>
+<div><label style="margin-bottom:8px">Reflecting RIS on a wall</label><div class="seg" id="rmR"><button data-v="0" aria-pressed="true">Off</button><button data-v="1">On</button></div></div>
+<div class="read" id="rmK"></div>
+<div class="bars" id="rmU" style="margin-top:4px"></div>
+</div></div>
+<div class="two" style="margin-top:36px">
+<div><h3>Missions</h3><div class="pubs" id="rmM" style="margin-top:14px"></div></div>
+<div class="prose"><p id="rmTip" style="color:#f5f5f7"></p><p class="note" style="margin-top:8px">Teaching model at 28 GHz: 0 dBm transmit power, 1 GHz bandwidth, free-space loss, about 45 dB through concrete, 8 dB through glass and 60 dB through metal, aperture gain of the RHS with a cosine element pattern, one beam per spot, and a 30 cm RIS that redirects perfectly. Rate is capped at 8 Gbit/s.</p></div>
+</div>
+</div></div>
+
+<div class="band"><div class="in">
+<div class="kick">Play: beam chase</div>
+<h2>Keep everyone connected.<br>You have 40 seconds.</h2>
+<p class="lede" style="margin-top:22px">You are the controller of a shape-adaptive RHS. Users wander in front of the panel. <b>Aim the beam</b> with your pointer, finger or the arrow keys, and <b>switch the shape</b> with keys 1 to 4. A narrow beam is strong but serves one user. A wide beam reaches a crowd with less power. Stripes make several beams at once.</p>
+<div class="demo wide">
+<div class="stage" style="position:relative"><canvas id="gmCv" tabindex="0" aria-label="Beam chase game" style="aspect-ratio:16/10;touch-action:none;cursor:crosshair"></canvas>
+<div id="gmO" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.6);color:#f5f5f7;text-align:center;padding:16px"><b id="gmOt" style="font-family:var(--d);font-size:clamp(24px,3vw,36px)">Beam chase</b><span id="gmOs" style="color:#a1a1a6;max-width:34ch">Deliver as much data as you can in 40 seconds.</span><button class="pill" id="gmGo" style="background:#3fd8c6;color:#00110f">Start</button></div></div>
+<div class="ctl">
+<div class="seg" id="gmS"><button data-v="0" aria-pressed="true">1 Full</button><button data-v="1">2 Rectangle</button><button data-v="2">3 Strip</button><button data-v="3">4 Stripes</button></div>
+<div class="read"><div><b id="gmT">40.0</b><span>seconds left</span></div><div><b id="gmSc">0</b><span>gigabits delivered</span></div><div><b id="gmB">0</b><span>your best</span></div></div>
+<div class="prose"><p>Every shape uses the same radiated power. The full panel concentrates it in a beam about 4° wide, a quarter-panel rectangle spreads it over about 9°, a strip over about 18°, and stripes split it into three beams. The right shape depends on where the users are, which is exactly the decision the AI in the survey learns to make.</p></div>
+</div></div>
+<div class="next"><a href="#ai">‹ AI</a><a href="#applications">Applications ›</a></div>
+</div></div>
+</section>
+
+<!-- ================= APPLICATIONS ================= -->
+<section class="page" id="applications">
+<div class="band dark"><div class="in">
+<div class="kick">Applications</div>
+<h2>Built for the<br>sixth generation.</h2>
+<p class="lede" style="margin-top:22px">6G targets terabit rates, centimetre positioning, built-in sensing and coverage that reaches satellites and aircraft, all with far less energy per bit. Large, cheap, low-power apertures are exactly what that asks for.</p>
+<div class="grid" id="apps"></div>
+</div></div>
+</section>
+
+<!-- ================= FUTURE ================= -->
+<section class="page" id="future">
+<div class="band"><div class="in">
+<div class="kick">Standards and industry</div>
+<h2>From the lab<br>to the network.</h2>
+<div class="tl" id="std"></div>
+</div></div>
+<div class="band alt"><div class="in">
+<div class="kick">Open challenges</div>
+<h2>What is still<br>unsolved.</h2>
+<div class="grid g5" id="fut"></div>
+<div class="next"><a href="#applications">‹ Applications</a><a href="#paper">The paper ›</a></div>
+</div></div>
+</section>
+
+<!-- ================= PAPER ================= -->
+<section class="page" id="paper">
+<div class="band dark"><div class="in">
+<div class="kick">The survey</div>
+<h2 style="max-width:18ch">From Reconfigurable Intelligent Surfaces to Reconfigurable Holographic Surfaces</h2>
+<p class="lede" style="margin-top:22px">A comprehensive survey for future wireless networks. It traces the path from optical holography and metamaterials, through the RIS era, to holographic transceivers, with a step-by-step design tutorial, a dedicated chapter on shape-adaptive RHS and AI, prototypes, applications, standards and open problems.</p>
+<div class="authors">
+<div><b>Jalal Jalali</b><span>Corresponding author. Centre for Telecommunications Studies, PUC-Rio, and JuliaSpace LLC, Chicago</span></div>
+<div><b>Mostafa Darabi</b><span>Wireless Communication Research Group, JuliaSpace LLC, Chicago</span></div>
+<div><b>Rodrigo C. de Lamare</b><span>Centre for Telecommunications Studies, PUC-Rio, Rio de Janeiro</span></div>
+<div><b>Marco Di Renzo</b><span>CNRS and CentraleSupélec, Université Paris-Saclay, and King's College London</span></div>
+</div>
+</div></div>
+<div class="band"><div class="in">
+<h2>Inside the survey.</h2>
+<div class="steps" id="toc"></div>
+</div></div>
+<div class="band alt"><div class="in">
+<div class="kick">Related work by the authors</div>
+<h2>From IRS to RHS,<br>paper by paper.</h2>
+<div class="pubs" id="pubs"></div>
+</div></div>
+</section>
+</main>
+
+<footer class="band"><div class="in">
+<div class="row"><b style="color:var(--ink);font-family:var(--d);font-size:17px">Reconfigurable Holographic Surfaces</b></div>
+<div class="row"><a href="#overview">Overview</a><a href="#origins">Origins</a><a href="#metasurfaces">Metasurfaces</a><a href="#holography">Holography</a><a href="#inside">Inside an RHS</a><a href="#shape">Shape-adaptive</a><a href="#ai">AI</a><a href="#play">Play</a><a href="#applications">Applications</a><a href="#future">Future</a><a href="#paper">Paper</a></div>
+<p style="margin:0">Interactive figures use simplified models for teaching, such as independent elements and free-space propagation. The survey gives the full analysis. Based on the survey by J. Jalali, M. Darabi, R. C. de Lamare and M. Di Renzo. Supported by FAPESP under Grant 2024/14280-0.</p>
+</div></footer>
+
+<span id="probe" style="display:none"></span>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PI=Math.PI, D2R=PI/180, ER=3, NS=Math.sqrt(ER);
+const probe=$('#probe');
+const col=(v,el)=>{(el||document.body).appendChild(probe);probe.style.color=`var(${v})`;const c=getComputedStyle(probe).color;return c};
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return null;const w=Math.round(r.width*d),h=Math.round(r.height*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w:r.width,h:r.height}}
+const fmt=(x,n=0)=>(x<0?'−':'')+Math.abs(x).toFixed(n);
+function seg(id,fn){const g=$(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)})}
+const anim=new Set();
+let T0=performance.now();
+function loop(t){for(const f of anim)f((t-T0)/1000);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ---------- SVG line chart helper ---------- */
+function lineChart(svg,{x0,x1,y0,y1,xt,yt,series,xl,yl,marks}){
+  const W=svg.clientWidth||600,H=svg.clientHeight||300,L=48,R=12,T=30,B=40;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>T+(1-(Math.max(y0,Math.min(y1,y))-y0)/(y1-y0))*(H-T-B);
+  let s='';
+  for(const t of yt)s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke-width="1" opacity=".6"/><text x="${L-8}" y="${Y(t)+4}" text-anchor="end">${fmt(t)}</text>`;
+  for(const t of xt)s+=`<text x="${X(t)}" y="${H-B+20}" text-anchor="middle">${fmt(t)}</text>`;
+  s+=`<text x="${W-R}" y="${H-4}" text-anchor="end">${xl}</text><text x="${L}" y="${T-0}" dy="-0" text-anchor="start" transform="translate(0,0)"></text>`;
+  for(const se of series){const d=se.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');s+=`<path d="${d}" fill="none" style="stroke:${se.c}" stroke-width="${se.w||2}" ${se.dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`}
+  for(const m of marks||[])s+=`<circle cx="${X(m[0])}" cy="${Y(m[1])}" r="6" style="fill:${m[2]}" stroke="#888" stroke-width="1"/>`;
+  if(yl)s+=`<text x="${L-8}" y="14">${yl}</text>`;
+  svg.innerHTML=s;
+}
+
+/* ================= HERO ================= */
+const hero={cv:$('#heroCv'),p:0,mx:0,tx:0};
+{
+  const NX=46,NY=30,S=1;
+  hero.draw=t=>{
+    const f=fit(hero.cv);if(!f)return;const {c,w,h}=f;
+    c.fillStyle='#000';c.fillRect(0,0,w,h);
+    const p=hero.p;
+    hero.mx+=(hero.tx-hero.mx)*0.06;
+    const tilt=1.12-0.42*p, yaw=-0.5+0.8*p;
+    const th=(-24+50*p)*D2R+hero.mx*0.4;
+    const ct=Math.cos(tilt),st=Math.sin(tilt),cyw=Math.cos(yaw),syw=Math.sin(yaw),Dc=75;
+    const P0=(X,Y,Z)=>{const y1=Y*ct-Z*st,z1=Y*st+Z*ct;const x2=X*cyw+z1*syw,z2=-X*syw+z1*cyw;const k=Dc/(Dc+z2);return [x2*k,-y1*k,k]};
+    // fit panel into the free band between text and captions
+    const sr=hero.cv.getBoundingClientRect(),tb=$('.htext').getBoundingClientRect().bottom-sr.top,cb=$('#caps').getBoundingClientRect().top-sr.top;
+    const bandT=Math.max(0,tb+8),bandB=Math.min(h,cb-8),bh=Math.max(120,bandB-bandT);
+    const hw=NX/2+1,hh=NY/2+1,cr0=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(q=>P0(q[0],q[1],0));
+    const xs=cr0.map(q=>q[0]),ys=cr0.map(q=>q[1]);const pw=Math.max(...xs)-Math.min(...xs),ph=Math.max(...ys)-Math.min(...ys);
+    const sc=Math.min(w*0.78/pw,bh*0.86/ph),cx=w/2-sc*(Math.max(...xs)+Math.min(...xs))/2,cy=(bandT+bandB)/2-sc*(Math.max(...ys)+Math.min(...ys))/2;
+    const P=(X,Y,Z)=>{const q=P0(X,Y,Z);return [cx+q[0]*sc,cy+q[1]*sc,q[2]]};
+    const dir=[Math.sin(th),0.35,-Math.cos(th)];
+    const c0=P(0,0,0);
+    const g=c.createRadialGradient(c0[0],c0[1],0,c0[0],c0[1],sc*NX*0.6);
+    g.addColorStop(0,'rgba(63,216,198,0.22)');g.addColorStop(1,'rgba(63,216,198,0)');
+    c.fillStyle=g;c.fillRect(0,0,w,h);
+    const cr=cr0.map(q=>[cx+q[0]*sc,cy+q[1]*sc]);
+    c.beginPath();cr.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();
+    c.fillStyle='#0b1110';c.fill();c.strokeStyle='rgba(63,216,198,.35)';c.lineWidth=1;c.stroke();
+    const fx=-NX/2-0.5,fy=0,k0=2*PI/4.2,ks=k0*NS,u=Math.sin(th);
+    for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){
+      const X=i-(NX-1)/2,Y=j-(NY-1)/2,r=Math.hypot(X-fx,Y-fy);
+      const m=0.5*(1+Math.cos(-k0*X*u+ks*r));
+      const sh=RM?1:0.72+0.28*Math.cos(ks*r-3.2*t);
+      const q=P(X,Y,0),a=m*sh,s=Math.max(0.8,sc*q[2]*0.38);
+      c.fillStyle=a>0.5?`rgba(${Math.round(63+150*(a-0.5))},${Math.round(216+30*(a-0.5))},${Math.round(198+50*(a-0.5))},${0.35+0.65*a})`:`rgba(70,82,80,${0.3+0.5*a})`;
+      c.fillRect(q[0]-s/2,q[1]-s/2,s,s);
+    }
+    const fq=P(fx-0.6,0,0);c.fillStyle='#3fd8c6';c.beginPath();c.arc(fq[0],fq[1],Math.max(3,sc*0.55*fq[2]),0,7);c.fill();
+    const nW=7,sp=4.5,ph2=RM?0.5:(t*0.8)%1;c.lineWidth=1.3;
+    for(let n=nW-1;n>=0;n--){
+      const d=(n+ph2)*sp+2,a=0.7*Math.max(0,1-(n+ph2)/nW)*Math.min(1,(n+ph2)*1.5);
+      const ww=NX*0.22*(1+d*0.02),hh2=NY*0.22*(1+d*0.02);
+      const pts=[[-ww,-hh2],[ww,-hh2],[ww,hh2],[-ww,hh2]].map(q=>P(q[0]*Math.cos(th)+dir[0]*d,q[1]+dir[1]*d,q[0]*Math.sin(th)+dir[2]*d));
+      if(pts.some(q=>q[2]<=0||q[2]>1.9))continue;
+      c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();
+      c.strokeStyle=`rgba(130,240,226,${0.7*a})`;c.fillStyle=`rgba(63,216,198,${0.07*a})`;c.fill();c.stroke();
+    }
+  };
+  const hs=$('#hero'), caps=$$('#caps div');
+  const onScroll=()=>{const r=hs.getBoundingClientRect();const tot=r.height-innerHeight;hero.p=Math.max(0,Math.min(1,tot>0?-r.top/tot:0));const k=hero.p<0.34?0:hero.p<0.67?1:2;caps.forEach((d,i)=>d.classList.toggle('on',i===k))};
+  addEventListener('scroll',onScroll,{passive:true});
+  hs.addEventListener('pointermove',e=>{hero.tx=(e.clientX/innerWidth-0.5)*1.2});
+  hs.addEventListener('pointerleave',()=>{hero.tx=0});
+  hero.scroll=onScroll;
+}
+
+/* ================= EVOLUTION CARDS ================= */
+{
+const A='var(--acc)',M='var(--mute)';
+const ev=[
+ ['Massive MIMO','2010s','One radio chain behind every antenna. Powerful, but cost and power grow with every element.',`<g stroke="${M}" fill="none" stroke-width="1.6">${[0,1,2,3,4].map(i=>`<rect x="${20+i*22}" y="20" width="14" height="14" rx="2"/><path d="M${27+i*22} 34v22"/><rect x="${21+i*22}" y="56" width="12" height="10" rx="2" fill="${A}" stroke="none"/>`).join('')}</g><path d="M20 90h110" stroke="${M}"/>`],
+ ['RIS','2018','A programmable mirror on the wall. Nearly passive, it reflects waves around obstacles.',`<rect x="20" y="10" width="10" height="90" rx="2" fill="${A}"/><path d="M130 20L34 55L130 95" stroke="${M}" fill="none" stroke-width="2" stroke-dasharray="5 4"/><circle cx="130" cy="20" r="5" fill="${M}"/><circle cx="130" cy="95" r="5" fill="${M}"/>`],
+ ['STAR-RIS and IOS','2021','Transmits and reflects at once, so users on both sides of the surface are served.',`<rect x="70" y="10" width="10" height="90" rx="2" fill="${A}"/><path d="M15 25L70 55L15 90M70 55L140 30" stroke="${M}" fill="none" stroke-width="2" stroke-dasharray="5 4"/>`],
+ ['Stacked metasurfaces','2023','Several layers process the wave as it passes through, computing in the analog domain.',`${[0,1,2,3].map(i=>`<rect x="${30+i*26}" y="${14+i*4}" width="8" height="${84-i*8}" rx="2" fill="${A}" opacity="${0.4+i*0.2}"/>`).join('')}<path d="M10 56h135" stroke="${M}" stroke-width="2" stroke-dasharray="5 4"/>`],
+ ['Holographic surface','2021 →','The surface becomes the transmitter. Feeds inside, a hologram on top, few radio chains.',`<rect x="14" y="70" width="122" height="10" rx="2" fill="#1d3b37"/>${Array.from({length:15},(_,i)=>`<rect x="${16+i*8}" y="64" width="6" height="5" rx="1" fill="#3fd8c6" opacity="${0.25+0.75*(0.5+0.5*Math.cos(i*1.3))}"/>`).join('')}<circle cx="12" cy="75" r="5" fill="#3fd8c6"/>${[0,1,2].map(i=>`<path d="M${60+i*14} ${52-i*14}l${50} ${-20}" stroke="#3fd8c6" stroke-width="2" opacity="${1-i*0.3}"/>`).join('')}`]];
+$('#evo').innerHTML=ev.map((e,i)=>`<article class="${i===4?'rhs':''}"><svg viewBox="0 0 150 110" aria-hidden="true">${e[3]}</svg><span class="yr">${e[1]}</span><h3>${e[0]}</h3><p>${e[2]}</p></article>`).join('');
+}
+
+/* ================= ORIGINS ================= */
+{
+const tl=[['1948','Holography','Dennis Gabor records a wavefront as the interference of an object wave and a reference wave.'],
+['1962','Off-axis holograms','Leith and Upatnieks make holography practical with tilted reference beams.'],
+['1963','Reflectarray','A flat printed array fed like a reflector dish, the ancestor of every flat reflecting surface.'],
+['1980','Holographic antennas','Holographically steered antennas bring the optical idea into antenna engineering.'],
+['2000','Metamaterials','Engineered structures show responses absent in nature, such as a negative refractive index.'],
+['2005','Holographic impedance surfaces','A modulated surface impedance shapes the beam of a guided wave, the direct physical ancestor of the RHS.'],
+['2011','Generalized Snell’s law','A phase gradient on a metasurface bends waves in anomalous directions.'],
+['2014','Coding metasurfaces','Each meta-atom is switched between digital states by a controller. The surface becomes programmable.'],
+['2018','Intelligent surfaces','Programmable environments, large intelligent surfaces and IRS beamforming launch thousands of papers.'],
+['2020','Holographic MIMO surfaces','Nearly continuous apertures are proposed as the next step after massive MIMO.'],
+['2021','Reconfigurable holographic surfaces','A metasurface antenna with feeds built in, performing holographic beamforming, is proposed and built.'],
+['2023','ETSI reports on RIS','The first three ETSI group reports cover use cases, architecture and channel models.'],
+['2025','Shape-adaptive RHS','The shape of the radiating area becomes a design variable, switched electronically and chosen with AI.']];
+$('#tl').innerHTML=tl.map(e=>`<div><b>${e[0]}</b><div><h3>${e[1]}</h3><p>${e[2]}</p></div></div>`).join('');
+
+const cv=$('#plCv'),sl=$('#plX');
+const D=100,Hh=5;
+const pw=x=>-10*Math.log10((x*x+Hh*Hh)*((D-x)**2+Hh*Hh));
+const best=Math.max(...Array.from({length:999},(_,i)=>pw(0.1*i+0.05)));
+function draw(){
+  const f=fit(cv);if(!f)return;const {c,w,h}=f;const x=+sl.value;
+  c.fillStyle='#000';c.fillRect(0,0,w,h);
+  const L=24,R=w-24,sx=v=>L+v/D*(R-L);
+  const wallY=34,lineY=110;
+  c.fillStyle='#2c2c2e';c.fillRect(L,wallY-6,R-L,6);
+  // links
+  c.strokeStyle='rgba(63,216,198,.8)';c.lineWidth=2;c.setLineDash([6,5]);
+  c.beginPath();c.moveTo(sx(0),lineY);c.lineTo(sx(x),wallY);c.lineTo(sx(D),lineY);c.stroke();c.setLineDash([]);
+  c.fillStyle='#3fd8c6';c.fillRect(sx(x)-14,wallY-9,28,9);
+  c.fillStyle='#f5f5f7';c.font='500 13px Inter,sans-serif';
+  c.beginPath();c.arc(sx(0),lineY,7,0,7);c.fill();c.beginPath();c.arc(sx(D),lineY,7,0,7);c.fill();
+  c.fillStyle='#a1a1a6';c.textAlign='left';c.fillText('Transmitter',L,lineY+24);c.textAlign='right';c.fillText('User',R,lineY+24);c.textAlign='center';c.fillText('surface',sx(x),wallY+18);
+  // curve
+  const top=168,bot=h-22,ymin=-30;const Y=v=>top+(1-(Math.max(ymin,v)-ymin)/(-ymin))*(bot-top);
+  c.strokeStyle='#333336';c.lineWidth=1;[0,-10,-20,-30].forEach(v=>{c.beginPath();c.moveTo(L,Y(v));c.lineTo(R,Y(v));c.stroke();c.fillStyle='#6e6e73';c.textAlign='left';c.fillText(v+' dB',L,Y(v)-4)});
+  c.strokeStyle='#3fd8c6';c.lineWidth=2.5;c.beginPath();
+  for(let i=0;i<=200;i++){const xx=0.5+i*(D-1)/200;const v=pw(xx)-best;i?c.lineTo(sx(xx),Y(v)):c.moveTo(sx(xx),Y(v))}c.stroke();
+  const v=pw(x)-best;c.fillStyle='#fff';c.beginPath();c.arc(sx(x),Y(v),6,0,7);c.fill();
+  $('#plR').textContent=fmt(v,1)+' dB';$('#plD').textContent=x+' m';$('#plXo').textContent=x+' m';
+}
+sl.addEventListener('input',draw);
+new ResizeObserver(draw).observe(cv);
+}
+
+/* ================= SNELL DEMO ================= */
+{
+const cv=$('#snCv'),N=40,d=0.25,gw=200,gh=125,Wl=12,Hl=7.5;
+let bits=0,F=null,img=null,off=document.createElement('canvas');off.width=gw;off.height=gh;const oc=off.getContext('2d');
+const k=2*PI;
+function q(ph){if(!bits)return ph;const L=2**bits,st=2*PI/L;return Math.round(ph/st)*st}
+function compute(){
+  const dp=+$('#snPh').value*D2R,ti=+$('#snIn').value*D2R;
+  const xs=[],ps=[];
+  for(let n=0;n<N;n++){const x=(n-(N-1)/2)*d;xs.push(x);ps.push(k*x*Math.sin(ti)+q(((n*dp)%(2*PI)+2*PI)%(2*PI)))}
+  F=new Float32Array(gw*gh*2);let mx=0;
+  for(let j=0;j<gh;j++){const y=(gh-j)/gh*Hl;for(let i=0;i<gw;i++){const x=(i/gw-0.5)*Wl;let re=0,im=0;
+    for(let n=0;n<N;n++){const r=Math.hypot(x-xs[n],y)+0.05;const a=ps[n]-k*r,g=1/Math.sqrt(r);re+=g*Math.cos(a);im+=g*Math.sin(a)}
+    const o=2*(j*gw+i);F[o]=re;F[o+1]=im;const m=Math.hypot(re,im);if(y>1.2&&m>mx)mx=m}}
+  for(let o=0;o<F.length;o++)F[o]/=mx||1;
+  img=oc.createImageData(gw,gh);
+  const s=Math.sin(ti)+dp/(2*PI)/d;
+  $('#snPho').textContent=fmt(dp/D2R)+'°';$('#snIno').textContent=fmt(ti/D2R)+'°';
+  $('#snMir').textContent=fmt(ti/D2R)+'°';
+  const out=Math.abs(s)<=1?Math.asin(s)/D2R:null;
+  $('#snOut').textContent=out===null?'none':fmt(out)+'°';
+  $('#snMsg').textContent=out===null?'The staircase is too steep: no wave can leave at that angle, so the energy stays bound to the surface. This is exactly the trick an RHS uses to keep its guided wave inside.':bits===1?'With only two states, the staircase becomes a square wave and a mirror-image twin beam appears.':'Try 1-bit: with only two states, a mirror-image twin beam appears.';
+  compute.ti=ti;compute.out=out;compute.ps=ps;
+}
+function draw(t){
+  const f=fit(cv);if(!f||!F)return;const {c,w,h}=f;
+  const ct=Math.cos(-6*t),st=Math.sin(-6*t),D=img.data;
+  for(let p=0,o=0;p<gw*gh;p++,o+=2){const v=F[o]*ct-F[o+1]*st;const a=Math.max(-1,Math.min(1,v*0.95));
+    const L=(a+1)/2;D[p*4]=4+L*L*120;D[p*4+1]=10+L*230;D[p*4+2]=12+L*210;D[p*4+3]=255}
+  oc.putImageData(img,0,0);c.imageSmoothingEnabled=true;c.drawImage(off,0,0,w,h-14);
+  c.fillStyle='#000';c.fillRect(0,h-14,w,14);
+  // elements
+  const ex=x=>(x/Wl+0.5)*w;
+  compute.ps.forEach((p,n)=>{const x=ex((n-(N-1)/2)*d);const v=((p%(2*PI))+2*PI)%(2*PI)/(2*PI);c.fillStyle=`hsl(170,60%,${20+50*v}%)`;const ew=w*d/Wl;c.fillRect(x-ew*0.4,h-14,ew*0.8,10)});
+  const ox=w/2,oy=h-14,len=Math.min(w,h)*0.85;
+  const ray=(ang,dash,a)=>{c.strokeStyle=`rgba(255,255,255,${a})`;c.lineWidth=2;c.setLineDash(dash);c.beginPath();c.moveTo(ox,oy);c.lineTo(ox+len*Math.sin(ang),oy-len*Math.cos(ang));c.stroke();c.setLineDash([])};
+  ray(compute.ti,[3,6],0.35);
+  if(compute.out!==null)ray(compute.out*D2R,[8,6],0.95);
+  // incident arrow
+  c.strokeStyle='rgba(255,200,120,.9)';c.lineWidth=2;const ia=compute.ti;c.beginPath();c.moveTo(ox-len*0.9*Math.sin(ia),oy-len*0.9*Math.cos(ia));c.lineTo(ox-len*0.55*Math.sin(ia),oy-len*0.55*Math.cos(ia));c.stroke();
+  c.fillStyle='rgba(255,200,120,.95)';c.font='500 13px Inter,sans-serif';c.textAlign='center';c.fillText('incoming',ox-len*0.95*Math.sin(ia),oy-len*0.95*Math.cos(ia)-6);
+}
+['#snPh','#snIn'].forEach(s=>$(s).addEventListener('input',()=>{compute();if(RM)draw(0)}));
+seg('#snB',v=>{bits=+v;compute();if(RM)draw(0)});
+compute();
+const snAnim=t=>draw(t);
+hero.snell={start(){RM?draw(0):anim.add(snAnim)},stop(){anim.delete(snAnim)}};
+new ResizeObserver(()=>draw(0)).observe(cv);
+}
+
+/* ================= HOLOGRAM 2D ================= */
+{
+const cv=$('#hoCv'),N=64,d=0.2,k0=2*PI,ks=k0*NS;let fx=-0.5,fy=31.5,bin=0;
+function draw(){
+  const f=fit(cv);if(!f)return;const {c,w,h}=f;
+  const th=+$('#hoT').value*D2R,ph=+$('#hoP').value*D2R;$('#hoTo').textContent=$('#hoT').value+'°';$('#hoPo').textContent=$('#hoP').value+'°';
+  const u=Math.sin(th)*Math.cos(ph),v=Math.sin(th)*Math.sin(ph);
+  const pad=w*0.06,cs=(w-2*pad)/N;
+  c.fillStyle='#000';c.fillRect(0,0,w,h);
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+    const X=i*d,Y=(N-1-j)*d;const r=Math.hypot(i-fx,(N-1-j)-(N-1-fy))*d;
+    let m=0.5*(1+Math.cos(-k0*(X*u+Y*v)+ks*r));if(bin)m=m>0.5?1:0;
+    c.fillStyle=`rgb(${Math.round(18+m*(m*150))},${Math.round(24+m*210)},${Math.round(26+m*180)})`;
+    c.fillRect(pad+i*cs,pad+j*cs,cs*0.86,cs*0.86);
+  }
+  const X=pad+(fx+0.43)*cs,Y=pad+(fy+0.43)*cs;
+  c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=2;c.beginPath();c.arc(X,Y,Math.max(6,cs*1.1),0,7);c.fill();c.stroke();
+  c.fillStyle='#a1a1a6';c.font='500 13px Inter,sans-serif';c.textAlign='center';c.fillText('feed',X,Math.min(h-6,Y+cs+22));
+}
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),pad=r.width*0.06,cs=(r.width-2*pad)/N;fx=Math.max(-0.5,Math.min(N-0.5,(e.clientX-r.left-pad)/cs-0.43));fy=Math.max(-0.5,Math.min(N-0.5,(e.clientY-r.top-pad)/cs-0.43));draw()});
+['#hoT','#hoP'].forEach(s=>$(s).addEventListener('input',draw));
+seg('#hoB',v=>{bin=+v;draw()});
+new ResizeObserver(draw).observe(cv);
+
+/* 1D beam pattern */
+const sv=$('#bpCv');let b1=0;
+function bp(){
+  const t0=+$('#bpT').value;$('#bpTo').textContent=fmt(t0)+'°';
+  const s0=Math.sin(t0*D2R),Nr=80,dr=0.2,Np=32,dp=0.5;
+  const w=[];for(let n=0;n<Nr;n++){const x=n*dr;let m=0.5*(1+Math.cos(-k0*x*s0+ks*x));if(b1)m=m>0.5?1:0;w.push([m*Math.cos(-ks*x),m*Math.sin(-ks*x),x])}
+  const pr=[],pp=[];let mr=0,mp=0;
+  for(let a=-90;a<=90;a+=0.5){const s=Math.sin(a*D2R);let re=0,im=0;for(const q of w){const ph=k0*q[2]*s;re+=q[0]*Math.cos(ph)-q[1]*Math.sin(ph);im+=q[0]*Math.sin(ph)+q[1]*Math.cos(ph)}const A=Math.hypot(re,im);pr.push([a,A]);mr=Math.max(mr,A);
+    let r2=0,i2=0;for(let n=0;n<Np;n++){const ph=k0*n*dp*(s-s0);r2+=Math.cos(ph);i2+=Math.sin(ph)}const B=Math.hypot(r2,i2);pp.push([a,B]);mp=Math.max(mp,B)}
+  const db=(p,m)=>p.map(q=>[q[0],20*Math.log10(q[1]/m+1e-9)]);
+  lineChart(sv,{x0:-90,x1:90,y0:-40,y1:0,xt:[-90,-60,-30,0,30,60,90],yt:[0,-10,-20,-30,-40],xl:'angle (°)',yl:'dB',series:[{pts:db(pp,mp),c:'var(--mute)',w:1.6,dash:1},{pts:db(pr,mr),c:'var(--acc)',w:2.2}]});
+}
+$('#bpT').addEventListener('input',bp);seg('#bpB',v=>{b1=+v;bp()});
+new ResizeObserver(bp).observe(sv);
+}
+
+/* ================= LEAKY WAVE ================= */
+{
+const cv=$('#lkCv'),N=96,d=1/6,k0=2*PI,ks=k0*NS,s0=Math.sin(30*D2R);let taper=0,st=null;
+const m=[];for(let n=0;n<N;n++){const x=n*d;m.push(0.5*(1+Math.cos(-k0*x*s0+ks*x)))}
+const sm2=m.reduce((a,b)=>a+b*b,0);
+function compute(){
+  const kap=0.005*Math.pow(60,+$('#lkK').value/100);
+  $('#lkKo').textContent=taper?'set by taper':kap.toFixed(3);
+  $('#lkK').disabled=!!taper;
+  const P=[],rad=[];let p=1;
+  for(let n=0;n<N;n++){P.push(p);let c;if(taper){c=Math.min(1,0.9*m[n]*m[n]/sm2/Math.max(p,1e-6))}else c=Math.min(1,kap*m[n]*m[n]);const r=p*c;rad.push(r);p-=r}
+  let mx=0,pk=0,pat=[];
+  for(let a=0;a<=60;a+=0.05){const s=Math.sin(a*D2R);let re=0,im=0;for(let n=0;n<N;n++){const x=n*d,A=Math.sqrt(rad[n]),ph=k0*x*s-ks*x;re+=A*Math.cos(ph);im+=A*Math.sin(ph)}const v=re*re+im*im;pat.push(v);if(v>mx){mx=v;pk=pat.length-1}}
+  let lo=pk,hi=pk;while(lo>0&&pat[lo]>mx/2)lo--;while(hi<pat.length-1&&pat[hi]>mx/2)hi++;
+  st={P,rad,load:p,bw:(hi-lo)*0.05};
+  $('#lkR').textContent=Math.round((1-p)*100)+'%';$('#lkL').textContent=Math.round(p*100)+'%';$('#lkW').textContent=st.bw.toFixed(1)+'°';
+  $('#lkMsg').textContent=taper?'The tapered hologram couples weakly near the feed and strongly at the far end, so every part of the surface radiates evenly: most of the power goes into a narrow beam.':(p>0.4?'Weak coupling lights the whole surface evenly and keeps the beam narrow, but much of the power never escapes and is burned in the load.':(st.bw>4.6?'Strong coupling radiates almost everything in the first few wavelengths. Little is wasted, but the effective aperture shrinks and the beam widens.':'A middle ground. Now try the tapered hologram.'));
+}
+function draw(t){
+  const f=fit(cv);if(!f||!st)return;const {c,w,h}=f;
+  c.fillStyle='#000';c.fillRect(0,0,w,h);
+  const L=w*0.06,R=w*0.94,ex=n=>L+(n+0.5)/N*(R-L),ew=(R-L)/N;
+  const sy=h*0.70,sh=h*0.10;
+  // substrate
+  c.fillStyle='#0f2622';c.fillRect(L,sy,R-L,sh);
+  // guided wave
+  c.strokeStyle='#3fd8c6';c.lineWidth=2;c.beginPath();
+  for(let n=0;n<N;n++){const A=Math.sqrt(st.P[n])*sh*0.42;const y=sy+sh/2+A*Math.sin(ks*n*d-6*t);n?c.lineTo(ex(n),y):c.moveTo(ex(n),y)}c.stroke();
+  // elements
+  for(let n=0;n<N;n++){const v=m[n];c.fillStyle=`rgb(${Math.round(30+v*150)},${Math.round(40+v*200)},${Math.round(40+v*170)})`;c.fillRect(ex(n)-ew*0.4,sy-7,ew*0.8,6)}
+  // emission bars
+  const mr=Math.max(...st.rad);
+  for(let n=0;n<N;n++){const hh=st.rad[n]/mr*h*0.42;c.fillStyle=`rgba(63,216,198,${0.25+0.6*st.rad[n]/mr})`;c.fillRect(ex(n)-ew*0.3,sy-10-hh,ew*0.6,hh)}
+  // beam arrow 30deg
+  const bx=(L+R)/2,by=sy-12,bl=h*0.55;c.strokeStyle='rgba(255,255,255,.5)';c.setLineDash([6,6]);c.beginPath();c.moveTo(bx,by);c.lineTo(bx+bl*Math.sin(30*D2R),by-bl*Math.cos(30*D2R));c.stroke();c.setLineDash([]);
+  // feed and load
+  c.fillStyle='#fff';c.beginPath();c.moveTo(L-4,sy+sh/2);c.lineTo(L-18,sy+sh/2-9);c.lineTo(L-18,sy+sh/2+9);c.fill();
+  c.fillStyle=`rgba(255,120,90,${0.3+0.7*Math.min(1,st.load*1.5)})`;c.fillRect(R+3,sy,12,sh);
+  c.fillStyle='#a1a1a6';c.font='500 13px Inter,sans-serif';c.textAlign='left';c.fillText('feed',L-18,sy+sh+20);c.textAlign='right';c.fillText('load',R+15,sy+sh+20);
+  c.textAlign='left';c.fillText('power leaving each element',L,22);
+  c.textAlign='center';c.fillText('guided reference wave',(L+R)/2,sy+sh+20);
+}
+$('#lkK').addEventListener('input',()=>{compute();if(RM)draw(0)});
+seg('#lkT',v=>{taper=+v;compute();if(RM)draw(0)});
+compute();
+const lkA=t=>draw(t);
+hero.leaky={start(){RM?draw(0):anim.add(lkA)},stop(){anim.delete(lkA)}};
+new ResizeObserver(()=>draw(0)).observe(cv);
+
+/* squint */
+const sv=$('#sqCv');let a0=0;
+function sq(){
+  const df=+$('#sqF').value/10;$('#sqFo').textContent=(df>0?'+':'')+fmt(df,1)+'%';
+  const s0=Math.sin(a0*D2R),ang=s=>Math.asin(Math.max(-1,Math.min(1,s)))/D2R;
+  const rhs=d=>ang(NS-(NS-s0)/(1+d/100)),ps=d=>ang(s0/(1+d/100));
+  const xs=Array.from({length:101},(_,i)=>-5+i*0.1);
+  const y0=a0-8,y1=a0+8;
+  lineChart(sv,{x0:-5,x1:5,y0,y1,xt:[-5,-2.5,0,2.5,5],yt:[y0,a0-4,a0,a0+4,y1],xl:'frequency change (%)',yl:'beam angle (°)',series:[{pts:xs.map(x=>[x,a0]),c:'var(--line)',w:2},{pts:xs.map(x=>[x,ps(x)]),c:'var(--mute)',w:2,dash:1},{pts:xs.map(x=>[x,rhs(x)]),c:'var(--acc)',w:2.5}],marks:[[df,rhs(df),'var(--acc)'],[df,ps(df),'var(--mute)']]});
+  $('#sqR').textContent=fmt(rhs(df),1)+'°';$('#sqP').textContent=fmt(ps(df),1)+'°';
+}
+$('#sqF').addEventListener('input',sq);seg('#sqA',v=>{a0=+v;sq()});
+new ResizeObserver(sq).observe(sv);
+}
+
+/* ================= SHAPE-ADAPTIVE ================= */
+{
+const N=60,d=1/6,k0=2*PI,ks=k0*NS,G=121,FX=-0.5,FY=(N-1)/2;
+const cvM=$('#shM'),cvP=$('#shP');
+const shapes={
+ full:{n:'Full',f:()=>0,all:1},
+ rect:{n:'Rectangle',f:(x,y)=>Math.max(Math.abs(x-29.5),Math.abs(y-29.5))},
+ strip:{n:'Strip',f:(x,y)=>Math.abs(y-29.5)+x*1e-4},
+ L:{n:'L',f:(x,y)=>Math.min(x,y)+(x+y)*1e-4},
+ U:{n:'U',f:(x,y)=>Math.min(x,59-x,y)+Math.abs(x-29.5)*1e-4},
+ diag:{n:'Diagonal',f:(x,y)=>Math.abs(x-y)+Math.abs(x+y-59)*1e-4},
+ stripes:{n:'Stripes',f:(x,y)=>(x%12<3?0:1)+y*1e-4},
+ ring:{n:'Ring',f:(x,y)=>Math.abs(Math.hypot(x-29.5,y-29.5)-21)},
+ custom:{n:'Draw',f:null}};
+function maskOf(key){const s=shapes[key];const a=new Uint8Array(N*N);if(s.all){a.fill(1);return a}
+  const idx=[...Array(N*N).keys()].sort((p,q)=>s.f(p%N,(p/N|0))-s.f(q%N,(q/N|0)));for(let i=0;i<900;i++)a[idx[i]]=1;return a}
+let cur='rect',mask=maskOf('rect'),custom=maskOf('rect');
+const icon=k=>{if(k==='custom')return `<svg viewBox="0 0 12 12"><path d="M2 10l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`;const a=maskOf(k);let s='';for(let j=0;j<12;j++)for(let i=0;i<12;i++){const v=a[(j*5+2)*N+i*5+2];s+=`<rect x="${i}" y="${11-j}" width="1" height="1" fill="${v?'var(--acc)':'currentColor'}" opacity="${v?1:0.18}"/>`}return `<svg viewBox="0 0 12 12" aria-hidden="true">${s}</svg>`};
+$('#shS').innerHTML=Object.keys(shapes).map(k=>`<button data-v="${k}" aria-pressed="${k===cur}">${icon(k)}${shapes[k].n}</button>`).join('');
+// steering & weights
+let full=null,pat=new Float32Array(G*G),res={};
+const ref=new Float32Array(N*N*2),hol=new Float32Array(N*N);
+function holo(){
+  const th=+$('#shT').value*D2R,ph=+$('#shA').value*D2R;$('#shTo').textContent=$('#shT').value+'°';$('#shAo').textContent=$('#shA').value+'°';
+  const u0=Math.sin(th)*Math.cos(ph),v0=Math.sin(th)*Math.sin(ph);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,r=Math.hypot(x-FX,y-FY)*d;hol[i]=0.5*(1+Math.cos(-k0*(x*d*u0+y*d*v0)+ks*r));ref[2*i]=Math.cos(-ks*r);ref[2*i+1]=Math.sin(-ks*r)}
+}
+const cu=new Float32Array(N*G),su=new Float32Array(N*G);
+for(let x=0;x<N;x++)for(let g=0;g<G;g++){const u=-1+2*g/(G-1);cu[x*G+g]=Math.cos(k0*x*d*u);su[x*G+g]=Math.sin(k0*x*d*u)}
+function pattern(a,out){
+  const Ar=new Float32Array(N*G),Ai=new Float32Array(N*G);let pw=0;
+  for(let y=0;y<N;y++){for(let x=0;x<N;x++){const i=y*N+x;if(!a[i])continue;const m=hol[i],wr=m*ref[2*i],wi=m*ref[2*i+1];pw+=m*m;
+    for(let g=0;g<G;g++){const c=cu[x*G+g],s=su[x*G+g];Ar[y*G+g]+=wr*c-wi*s;Ai[y*G+g]+=wr*s+wi*c}}}
+  let mx=0,pk=0;
+  for(let gv=0;gv<G;gv++)for(let gu=0;gu<G;gu++){let re=0,im=0;for(let y=0;y<N;y++){const c=cu[y*G+gv],s=su[y*G+gv],ar=Ar[y*G+gu],ai=Ai[y*G+gu];re+=ar*c-ai*s;im+=ar*s+ai*c}const v=re*re+im*im;if(out)out[gv*G+gu]=v;if(v>mx){mx=v;pk=gv*G+gu}}
+  return {mx,pk,pw};
+}
+function width(p,mx,pk){const gu=pk%G,gv=pk/G|0,du=2/(G-1);
+  const span=(get,i0)=>{let lo=i0,hi=i0;while(lo>0&&get(lo)>mx/2)lo--;while(hi<G-1&&get(hi)>mx/2)hi++;return [-1+lo*du,-1+hi*du]};
+  const [a,b]=span(i=>p[gv*G+i],gu),[c2,e]=span(i=>p[i*G+gu],gv);
+  const asd=x=>Math.asin(Math.max(-1,Math.min(1,x)))/D2R;
+  return [asd(b)-asd(a),asd(e)-asd(c2)];}
+function run(full_too){
+  if(full_too){const all=new Uint8Array(N*N).fill(1);full=pattern(all,null)}
+  const r=pattern(mask,pat);
+  const gain=10*Math.log10(r.mx/Math.max(r.pw,1e-9))-10*Math.log10(full.mx/full.pw);
+  const n=mask.reduce((a,b)=>a+b,0);
+  const [wu,wv]=n?width(pat,r.mx,r.pk):[0,0];
+  res={mx:r.mx,gain,n};
+  $('#shN').textContent=n.toLocaleString('en-US');$('#shG').textContent=n?fmt(gain,1)+' dB':'—';$('#shW').textContent=n?`${wu.toFixed(1)}° / ${wv.toFixed(1)}°`:'—';
+  const msg={full:'All 3,600 elements radiate: the narrowest, strongest beam, but nothing is left for other jobs.',rect:'A compact square: a clean main lobe about twice as wide as the full panel, for about 6 dB less gain.',strip:'Long and thin: narrow along its length, wide across it. Good for users lined up along the strip.',L:'Two arms across the whole panel keep the beam narrow with a quarter of the elements, at the cost of cross-shaped sidelobe ridges.',U:'A wide outline with an empty middle: narrow beam, higher sidelobes, strong at separating users in a hotspot.',diag:'An oriented band gives an oriented beam: narrow along one diagonal, wide along the other.',stripes:'Stripes two wavelengths apart create grating lobes, extra beams that can serve several directions at once.',ring:'A ring spreads 900 elements over a wide outline, which sharpens the beam and helps separate close users.',custom:'Draw on the panel: drag to switch elements on, start on an active element to erase.'};
+  $('#shMsg').textContent=msg[cur];
+  drawM();drawP();
+}
+function drawM(){const f=fit(cvM);if(!f)return;const {c,w,h}=f;c.fillStyle='#000';c.fillRect(0,0,w,h);
+  const pad=w*0.07,cs=(w-2*pad)/N;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;c.fillStyle=mask[i]?`rgb(${Math.round(40+hol[i]*120)},${Math.round(150+hol[i]*96)},${Math.round(140+hol[i]*90)})`:'#26282a';c.fillRect(pad+x*cs,pad+(N-1-y)*cs,cs*0.8,cs*0.8)}
+  const yy=pad+(N-1-FY)*cs+cs*0.4;c.fillStyle='#fff';c.beginPath();c.moveTo(pad-3,yy);c.lineTo(pad-3-pad*0.6,yy-pad*0.4);c.lineTo(pad-3-pad*0.6,yy+pad*0.4);c.fill();
+  c.fillStyle='#a1a1a6';c.font='500 12px Inter,sans-serif';c.textAlign='right';c.fillText('panel stays flat',w-pad,h-pad*0.3);}
+function drawP(){const f=fit(cvP);if(!f||!res.n){if(f){f.c.fillStyle='#000';f.c.fillRect(0,0,f.w,f.h)}return}const {c,w,h}=f;c.fillStyle='#000';c.fillRect(0,0,w,h);
+  const off=document.createElement('canvas');off.width=G;off.height=G;const oc=off.getContext('2d'),im=oc.createImageData(G,G),D=im.data;
+  for(let gv=0;gv<G;gv++)for(let gu=0;gu<G;gu++){const u=-1+2*gu/(G-1),v=-1+2*gv/(G-1),o=((G-1-gv)*G+gu)*4;if(u*u+v*v>1){D[o+3]=0;continue}
+    const db=10*Math.log10(pat[gv*G+gu]/res.mx+1e-12),t=Math.max(0,1+db/35);
+    D[o]=Math.round(255*Math.pow(t,3.2));D[o+1]=Math.round(255*Math.pow(t,1.35));D[o+2]=Math.round(240*Math.pow(t,1.6));D[o+3]=255}
+  oc.putImageData(im,0,0);const pad=w*0.07;c.imageSmoothingEnabled=true;c.drawImage(off,pad,pad,w-2*pad,h-2*pad);
+  c.strokeStyle='#3a3a3c';c.lineWidth=1;c.beginPath();c.arc(w/2,h/2,(w-2*pad)/2,0,7);c.stroke();
+  c.fillStyle='#6e6e73';c.font='500 12px Inter,sans-serif';c.textAlign='center';c.strokeStyle='rgba(255,255,255,.35)';c.beginPath();c.moveTo(w/2-6,h/2);c.lineTo(w/2+6,h/2);c.moveTo(w/2,h/2-6);c.lineTo(w/2,h/2+6);c.stroke();}
+seg('#shS',v=>{cur=v;mask=v==='custom'?custom:maskOf(v);if(v!=='custom')custom=mask.slice();run(false)});
+let pend=0;const rerun=()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;run(false)})};
+['#shT','#shA'].forEach(s=>$(s).addEventListener('input',()=>{holo();if(pend)return;pend=requestAnimationFrame(()=>{pend=0;run(true)})}));
+let painting=null;
+const cell=e=>{const r=cvM.getBoundingClientRect(),pad=r.width*0.07,cs=(r.width-2*pad)/N;const x=Math.floor((e.clientX-r.left-pad)/cs),y=N-1-Math.floor((e.clientY-r.top-pad)/cs);return x>=0&&x<N&&y>=0&&y<N?y*N+x:-1};
+const paint=e=>{const i=cell(e);if(i<0)return;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=i%N+dx,y=(i/N|0)+dy;if(x>=0&&x<N&&y>=0&&y<N)custom[y*N+x]=painting}drawM();rerun()};
+cvM.addEventListener('pointerdown',e=>{if(cur!=='custom'){cur='custom';custom=mask.slice();mask=custom;$$('#shS button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='custom'))}const i=cell(e);if(i<0)return;painting=custom[i]?0:1;cvM.setPointerCapture(e.pointerId);paint(e)});
+cvM.addEventListener('pointermove',e=>{if(painting!==null)paint(e)});
+const end=()=>{painting=null};cvM.addEventListener('pointerup',end);cvM.addEventListener('pointercancel',end);
+holo();
+const sro=new ResizeObserver(()=>{if(!full&&cvM.clientWidth)run(true);else{drawM();drawP()}});sro.observe(cvM);
+
+/* wins */
+const W={line:{Rectangle:5.7,'Horizontal strip':16.2,'Vertical strip':16.5,Diagonal:19.8,'Anti-diagonal':18.3,L:2.7,U:11.7,Ring:7.8,Other:1.5},
+hotspot:{Rectangle:0.3,'Horizontal strip':0.6,'Vertical strip':0.6,Diagonal:3.4,'Anti-diagonal':1.1,L:4.3,U:33.0,Ring:48.0,Other:8.6},
+spread:{Rectangle:31.8,'Horizontal strip':29.2,'Vertical strip':27.0,Diagonal:5.7,'Anti-diagonal':3.8,L:0.9,U:0.6,Ring:0.9,Other:0}};
+function wins(k){const e=Object.entries(W[k]).sort((a,b)=>b[1]-a[1]);const mx=e[0][1];$('#wnB').innerHTML=e.map(([n,v],i)=>`<div class="bar"><span>${n}</span><i class="${i<2?'top':''}" style="width:${Math.max(0.5,v/mx*100)}%"></i><em>${v.toFixed(1)}%</em></div>`).join('')}
+seg('#wnS',wins);wins('line');
+}
+
+/* ================= AI ================= */
+{
+const geo=[93.183,97.861,98.886,99.322,99.603,99.675,99.754,99.800,99.888,99.949,100],phy=[97.030,99.155,99.576,99.808,99.878,99.933,99.959,99.966,99.967,99.973,100];
+const sv=$('#akCv');
+function ak(){const k=+$('#akK').value;$('#akKo').textContent=k+(k===1?' shape':' shapes');$('#akP').textContent=phy[k-1].toFixed(1)+'%';$('#akG').textContent=geo[k-1].toFixed(1)+'%';
+  const ks=[...Array(11).keys()].map(i=>i+1);
+  lineChart(sv,{x0:1,x1:11,y0:92,y1:100,xt:[1,3,5,7,9,11],yt:[92,94,96,98,100],xl:'shapes checked exactly (k)',yl:'% of exhaustive-search rate',series:[{pts:ks.map(i=>[i,geo[i-1]]),c:'var(--mute)',w:2,dash:1},{pts:ks.map(i=>[i,phy[i-1]]),c:'var(--acc)',w:2.5}],marks:[[k,geo[k-1],'var(--mute)'],[k,phy[k-1],'var(--acc)']]})}
+$('#akK').addEventListener('input',ak);new ResizeObserver(ak).observe(sv);
+function cx(){const R=+$('#cxR').value;$('#cxRo').textContent=R;const ex=11**R,ai=2,top=Math.log10(11**6);
+  const row=(n,v,c)=>`<div class="bar" style="grid-template-columns:110px minmax(0,1fr) 90px"><span>${n}</span><i class="${c}" style="width:${Math.max(2,Math.log10(v)/top*100)}%"></i><em>${v.toLocaleString('en-US')}</em></div>`;
+  $('#cxB').innerHTML=row('Exhaustive',ex,'')+row('AI-assisted',ai,'top')}
+$('#cxR').addEventListener('input',cx);cx();
+}
+
+/* ================= APPLICATIONS / FUTURE / PAPER ================= */
+{
+const ic={
+isac:'<circle cx="22" cy="22" r="4"/><path d="M14 14a11 11 0 0 0 0 16M30 14a11 11 0 0 1 0 16M9 9a18 18 0 0 0 0 26M35 9a18 18 0 0 1 0 26"/>',
+loc:'<path d="M22 38s12-11 12-20a12 12 0 0 0-24 0c0 9 12 20 12 20z"/><circle cx="22" cy="18" r="4"/>',
+sat:'<rect x="17" y="17" width="10" height="10"/><path d="M17 22H5M27 22h12M5 17v10M39 17v10M22 27l-6 10"/>',
+uav:'<path d="M16 22h12M10 14l6 8-6 8M34 14l-6 8 6 8"/><circle cx="10" cy="12" r="4"/><circle cx="34" cy="12" r="4"/><circle cx="10" cy="32" r="4"/><circle cx="34" cy="32" r="4"/>',
+pwr:'<path d="M24 6L12 24h10l-2 14 12-18H22z"/>',
+sec:'<path d="M22 6l13 5v9c0 9-6 15-13 18-7-3-13-9-13-18v-9z"/><path d="M16 22l4 4 8-8"/>',
+cf:'<circle cx="10" cy="12" r="4"/><circle cx="34" cy="12" r="4"/><circle cx="22" cy="34" r="4"/><path d="M14 12h16M12 16l8 15M32 16l-8 15"/>',
+thz:'<path d="M4 22c3-8 5-8 8 0s5 8 8 0 5-8 8 0 5 8 8 0 3-8 4-4"/>',
+car:'<path d="M6 28h32v-6l-5-8H13l-5 8z"/><circle cx="13" cy="30" r="3"/><circle cx="31" cy="30" r="3"/>',
+ind:'<path d="M6 38V20l9 6v-6l9 6v-6l9 6V8h5v30z"/>',
+bsc:'<path d="M8 30l10-10 6 6 12-12"/><path d="M30 14h6v6"/>',
+xr:'<rect x="6" y="14" width="32" height="16" rx="6"/><circle cx="15" cy="22" r="3"/><circle cx="29" cy="22" r="3"/>'};
+const apps=[['isac','Sensing and communication','One holographic aperture both talks to users and senses targets, sharing the same beams and hardware.'],
+['loc','Localization and mapping','Large apertures resolve angle and, in the near field, distance too, for centimetre-level positioning.'],
+['sat','Satellites and non-terrestrial links','Flat, low-profile holographic panels steer toward moving satellites without mechanical gimbals.'],
+['uav','Drones and aerial platforms','Light RHS panels on miniature UAVs combine beam steering with energy harvesting and resist jamming.'],
+['pwr','Wireless power and the IoT','Focused beams deliver energy to low-power sensors while carrying their data.'],
+['sec','Physical-layer security','Narrow beams and deep nulls keep signals away from eavesdroppers and jammers.'],
+['cf','Multiple access and cell-free networks','Many cheap apertures cooperate to serve users with fewer radio chains in total.'],
+['thz','mmWave, THz and optical links','At high frequencies, apertures must span many wavelengths, which holographic surfaces deliver cheaply.'],
+['car','Vehicles and high mobility','Fast electronic beam and shape updates follow users moving at speed.'],
+['ind','Industrial and harsh environments','Factories, tunnels and underground sites where coverage is hard and reliability matters.'],
+['bsc','Backscatter and device-to-device','Surfaces that ride on existing signals to connect tiny devices with almost no power.'],
+['xr','Immersive XR','High-rate, low-latency beams for headsets. Not to be confused with “holographic” 3D video.']];
+$('#apps').innerHTML=apps.map(a=>`<article><svg viewBox="0 0 44 44" aria-hidden="true">${ic[a[0]]}</svg><h3>${a[1]}</h3><p>${a[2]}</p></article>`).join('');
+const std=[['2017','Commercial holographic antennas','Flat metamaterial satellite terminals and mmWave holographic beamformers reach the market.'],
+['2023','ETSI group reports on RIS','Use cases, architecture and channel models published by the ETSI Industry Specification Group.'],
+['2023','IMT-2030 framework','ITU-R lists sensing and ubiquitous connectivity among 6G usage scenarios, where holographic apertures shine.'],
+['2024','3GPP network-controlled repeaters','Release 18 standardizes gNB-controlled repeaters, a first step toward surfaces in the network.'],
+['Next','6G studies','RHS enters through beam management, channel-state reporting and conformance testing rather than as a new node.']];
+$('#std').innerHTML=std.map(e=>`<div><b>${e[0]}</b><div><h3>${e[1]}</h3><p>${e[2]}</p></div></div>`).join('');
+const fut=[['Physically consistent models','Mutual coupling, a reference wave that weakens as it radiates, and coupling between feeds.'],
+['Shape-adaptive and conformal','Full-wave shape patterns, learned codebooks, switching transients and curved panels that also switch elements.'],
+['Hybrid architectures','Stacked layers over an RHS, interconnected elements, and RHS transmitters paired with RIS in the environment.'],
+['AI-native surfaces','Learned beam prediction, CSI compression, reinforcement learning and federated training at scale.'],
+['THz and optical','New tuning materials beyond diodes, plus stronger squint, near-field and tolerance effects.'],
+['Energy and sustainability','The static power of thousands of diodes, sleep modes, element activation and harvesting.'],
+['Security and exposure','Robustness to jamming and spoofing, and exposure limits for strongly focused near fields.'],
+['Measurements and datasets','Measured channels of large holographic apertures, common benchmarks and reproducible evaluation.'],
+['RHS in your hand','Small, curved, power-limited devices where the hand and body perturb the guided wave.'],
+['Computing with waves','Holographic and stacked surfaces performing transforms directly on the propagating signal.']];
+$('#fut').innerHTML=fut.map(e=>`<article><h3>${e[0]}</h3><p>${e[1]}</p></article>`).join('');
+const toc=[['Fundamentals','Meta-atoms, circuit models, tuning, coding and the principle of holography.'],['The RIS era','System models, path loss, beamforming, channel estimation and placement.'],['A taxonomy','STAR, active, beyond-diagonal, stacked, hybrid, DMA and conformal surfaces.'],['RHS principles','Structure, leaky waves, holographic beamforming and hardware.'],['Design and modeling','Multi-user, energy-efficient, wideband and near-field holographic design.'],['A step-by-step tutorial','Designing a multi-user RHS transmitter from aperture to precoder.'],['Shape-adaptive RHS','Architecture, radiation patterns, AI-driven shape control and patents.'],['Prototypes','RIS, metasurface transmitters, holographic antennas and RHS testbeds.'],['Applications','Sensing, satellites, UAVs, power transfer, security and more.'],['Standards and future','ETSI, 3GPP, commercial products and open research directions.']];
+$('#toc').innerHTML=toc.map(e=>`<div><b>${e[0]}</b><p>${e[1]}</p></div>`).join('');
+const pubs=[['2026','Shape adaptive reconfigurable holographic surfaces',''],
+['2026','Reconfigurable holographic surface-assisted UAV strategy for robust anti-jamming resource allocation in ISAC','IEEE Transactions on Communications'],
+['2026','RHOSI: Efficient anti-jamming resource allocation with holographic surfaces in UAV-enabled ISAC','IEEE ICASSP'],
+['2026','Miniature UAV-aided cooperative THz networks with reconfigurable energy harvesting holographic surfaces','IEEE Internet of Things Journal'],
+['2026','Toward sustainable future wireless networks: Power reduction and energy harvesting strategies','IEEE Open Journal of the Communications Society'],
+['2025','Shape adaptive reconfigurable holographic surfaces','IEEE VTC2025-Fall'],
+['2025','Placement, orientation, and resource allocation optimization for cell-free OIRS-aided OWC network','IEEE Transactions on Vehicular Technology'],
+['2024','Resource allocation for intelligent reflecting surface aided wireless networks',''],
+['2024','Location optimization and resource allocation of IRS in a multi-user indoor mmWave VR network','IEEE WCNC'],
+['2024','Location-based real-time utilization of RIS for mmWave integrated communication and sensing in full-immersive multiuser metaverse scenarios','Advanced Metaverse Wireless Communication Systems'],
+['2024','Fast best beam prediction and overhead reduction for 6G networks: A deep learning approach','IEEE VTC2024-Spring'],
+['2024','Variable code size autoencoder (VCSA) meets CSI compression in model generalization','IEEE ICNC'],
+['2023','Toward energy efficient multiuser IRS-assisted URLLC systems: A novel rank relaxation method','IEEE Globecom Workshops'],
+['2023','IRS-based energy efficiency and admission control maximization for IoT users with short packet lengths','IEEE Transactions on Vehicular Technology'],
+['2023','Joint offloading policy and resource allocation in IRS-aided MEC for IoT users with short packet transmission','IEEE VTC2023-Fall'],
+['2023','Real-time location-based utilization of IRSs for mmWave sensing in multiuser 6G networks',''],
+['2023','Is active IRS useful for mmWave wireless networks or not?','IEEE ICNC'],
+['2022','Energy-efficient resource allocation and antenna selection for IRS-assisted multicell downlink networks','IEEE Wireless Communications Letters']];
+$('#pubs').innerHTML=pubs.map(p=>`<div><b>${p[0]}</b><div>${p[1]}${p[2]?`<span>${p[2]}</span>`:''}</div></div>`).join('');
+}
+
+/* ================= ROOM PLANNER ================= */
+{
+const cv=$('#rmCv'),RW=20,RH=12,lam=3e8/28e9,Pt=0,N0=-74,TH=10;
+const conc=45,glass=8,metal=60;
+const walls=[];
+const seg2=(x1,y1,x2,y2,loss,m)=>walls.push({a:[x1,y1],b:[x2,y2],loss,m});
+seg2(0,0,20,0,conc,'c');seg2(20,0,20,12,conc,'c');seg2(20,12,0,12,conc,'c');seg2(0,12,0,0,conc,'c');
+seg2(13,0,13,7.5,conc,'c');seg2(13,9.5,13,12,conc,'c');
+seg2(0,6,6,6,glass,'g');seg2(6,0,6,4.2,glass,'g');seg2(6,5.4,6,6,glass,'g');
+const shelf=(x1,y1,x2,y2)=>{seg2(x1,y1,x2,y1,metal,'m');seg2(x2,y1,x2,y2,metal,'m');seg2(x2,y2,x1,y2,metal,'m');seg2(x1,y2,x1,y1,metal,'m')};
+const shelves=[[8,1.6,11,2.3],[8,9,11,9.7],[16,4,16.7,8]];shelves.forEach(s=>shelf(...s));
+const st={rhs:{x:3,y:10.5},ang:270*D2R,N:3600,ris:{on:0,x:13,y:10.8,w:-1,n:[-1,0]},users:[[9.5,5],[2.5,2.5],[17.5,2],[9.5,10.8]]};
+function cross(p,q,w){const [x1,y1]=p,[x2,y2]=q,[x3,y3]=w.a,[x4,y4]=w.b;const d=(x2-x1)*(y4-y3)-(y2-y1)*(x4-x3);if(Math.abs(d)<1e-12)return false;const t=((x3-x1)*(y4-y3)-(y3-y1)*(x4-x3))/d,u=((x3-x1)*(y2-y1)-(y3-y1)*(x2-x1))/d;return t>1e-6&&t<1-1e-6&&u>=0&&u<=1}
+const block=(p,q,skip)=>{let L=0;for(let i=0;i<walls.length;i++){if(i===skip)continue;if(cross(p,q,walls[i]))L+=walls[i].loss}return L};
+const db=x=>10*Math.log10(x);
+function gainTo(dx,dy){const d=Math.hypot(dx,dy)||1e-3,c=(dx*Math.cos(st.ang)+dy*Math.sin(st.ang))/d;const A=st.N*(lam/6)**2,G=0.6*4*PI*A/lam/lam;return c>0?G*c:G*1e-3}
+function rx(x,y){ // mW
+  const r=st.rhs,dx=x-r.x,dy=y-r.y,d=Math.max(0.3,Math.hypot(dx,dy));
+  let p=gainTo(dx,dy)*(lam/(4*PI*d))**2*10**(-block([r.x,r.y],[x,y])/10);
+  const s=st.ris;
+  if(s.on){const n=s.n,ax=r.x-s.x,ay=r.y-s.y,bx=x-s.x,by=y-s.y,d1=Math.max(0.3,Math.hypot(ax,ay)),d2=Math.max(0.3,Math.hypot(bx,by));
+    const ci=(ax*n[0]+ay*n[1])/d1,cr=(bx*n[0]+by*n[1])/d2;
+    if(ci>0&&cr>0){const A=0.09,P=[s.x+n[0]*0.02,s.y+n[1]*0.02];
+      p+=gainTo(-ax,-ay)/(4*PI*d1*d1)*10**(-block([r.x,r.y],P,s.w)/10)*A*ci*(4*PI*A*cr/lam/lam)/(4*PI*d2*d2)*10**(-block(P,[x,y],s.w)/10)*lam*lam/(4*PI)}}
+  return 10**(Pt/10)*p;
+}
+const snr=(x,y)=>db(rx(x,y)+1e-30)-N0;
+const rate=s=>Math.min(8,Math.log2(1+10**(s/10)));
+const GX=80,GY=48;let grid=new Float32Array(GX*GY),K={};
+function compute(){
+  let cov=0,sum=0;const rs=[];
+  for(let j=0;j<GY;j++)for(let i=0;i<GX;i++){const s=snr((i+0.5)*RW/GX,(j+0.5)*RH/GY);grid[j*GX+i]=s;if(s>=TH)cov++;rs.push(rate(s))}
+  rs.sort((a,b)=>a-b);
+  const us=st.users.map(u=>rate(snr(u[0],u[1])));
+  K={cov:cov/(GX*GY)*100,med:rs[rs.length>>1],min:Math.min(...us),us};
+}
+let anyAll=0,anyCov=0,smallBoth=0;
+function render(){
+  compute();
+  const r=st.rhs;$('#rmAo').textContent=Math.round(st.ang/D2R)%360+'°';
+  const side=Math.sqrt(st.N)*lam/6*100;
+  $('#rmK').innerHTML=[[K.cov.toFixed(0)+'%','floor covered (SNR above 10 dB)'],[K.med.toFixed(1),'median rate, Gbit/s'],[K.min.toFixed(2),'worst user, Gbit/s'],[(4).toString(),`radio chains, vs ${Math.round(st.N/9).toLocaleString('en-US')} for a fully digital array of the same ${side.toFixed(0)} cm panel`]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  $('#rmU').innerHTML=K.us.map((v,i)=>`<div class="bar" style="grid-template-columns:70px minmax(0,1fr) 92px"><span>User ${i+1}</span><i class="${v>=1?'top':''}" style="width:${Math.max(1,v/8*100)}%;${v<1?'background:#ff6b5a':''}"></i><em>${v.toFixed(2)} Gb/s</em></div>`).join('');
+  const all=K.min>=1,cv85=K.cov>=85;
+  if(all)anyAll=1;if(cv85)anyCov=1;if(all&&cv85&&st.N===900)smallBoth=1;
+  const ms=[[anyAll,'Connect everyone','Every user above 1 Gbit/s at the same time.'],[anyCov,'Light up the floor','At least 85% of the floor above 10 dB SNR.'],[smallBoth,'Do more with less','Both goals at once with the small panel.']];
+  $('#rmM').innerHTML=ms.map(m=>`<div><b style="font-size:22px">${m[0]?'✓':'○'}</b><div style="color:#f5f5f7">${m[1]}<span>${m[2]}</span></div></div>`).join('');
+  const done=ms.filter(m=>m[0]).length;
+  $('#rmTip').textContent=done===3?'All three missions complete. You just did by hand what network planners and the survey’s AI do automatically.':!all?(K.us.findIndex(v=>v<1)===2?(st.ris.on?'The RIS only helps if the RHS can see it and it faces user 3. Look for a wall in the right-hand room that the RHS can reach through the door.':'User 3 sits behind concrete. Try aiming through the door, or switch on the RIS and drag it to a wall that both the RHS and user 3 can see.'):'Someone is under 1 Gbit/s. A panel radiates only to its front, so check where it faces, and avoid shining through shelves.'):!cv85?'Everyone is served. Now spread coverage: a central spot facing the long side of the room usually helps.':'Both goals met. Can you keep them with the small panel?';
+  draw();
+}
+function draw(){
+  const f=fit(cv);if(!f)return;const {c,w,h}=f,sx=x=>x/RW*w,sy=y=>h-y/RH*h;
+  const off=document.createElement('canvas');off.width=GX;off.height=GY;const oc=off.getContext('2d'),im=oc.createImageData(GX,GY),D=im.data;
+  for(let j=0;j<GY;j++)for(let i=0;i<GX;i++){const s=grid[j*GX+i],o=((GY-1-j)*GX+i)*4;
+    if(s<TH){const t=Math.max(0,Math.min(1,(s+20)/30));D[o]=40+70*t;D[o+1]=10+12*t;D[o+2]=14+10*t}
+    else{const t=Math.min(1,(s-TH)/35);D[o]=Math.round(10+245*t**3);D[o+1]=Math.round(70+185*t**0.8);D[o+2]=Math.round(66+170*t)}D[o+3]=255}
+  oc.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(off,0,0,w,h);
+  shelves.forEach(s=>{c.fillStyle='#3a3a3e';c.fillRect(sx(s[0]),sy(s[3]),sx(s[2])-sx(s[0]),sy(s[1])-sy(s[3]))});
+  walls.forEach(wl=>{if(wl.m==='m')return;c.strokeStyle=wl.m==='g'?'#7fb7ff':'#8a8a8e';c.lineWidth=wl.m==='g'?3:6;c.beginPath();c.moveTo(sx(wl.a[0]),sy(wl.a[1]));c.lineTo(sx(wl.b[0]),sy(wl.b[1]));c.stroke()});
+  c.font='600 13px Inter,sans-serif';c.textAlign='center';
+  st.users.forEach((u,i)=>{const ok=K.us[i]>=1;c.fillStyle=ok?'#fff':'#ff6b5a';c.beginPath();c.arc(sx(u[0]),sy(u[1]),9,0,7);c.fill();c.fillStyle='#000';c.fillText(i+1,sx(u[0]),sy(u[1])+4.5)});
+  const s=st.ris;if(s.on){const t=[-s.n[1],s.n[0]];c.strokeStyle='#ffb870';c.lineWidth=7;c.beginPath();c.moveTo(sx(s.x-t[0]*0.5),sy(s.y-t[1]*0.5));c.lineTo(sx(s.x+t[0]*0.5),sy(s.y+t[1]*0.5));c.stroke();c.fillStyle='#ffb870';c.fillText('RIS',sx(s.x+s.n[0]*0.9),sy(s.y+s.n[1]*0.9)+4)}
+  const r=st.rhs,ca=Math.cos(st.ang),sa=Math.sin(st.ang),L=0.35+Math.sqrt(st.N)/60*0.25;
+  c.strokeStyle='#3fd8c6';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(sx(r.x+sa*L),sy(r.y-ca*L));c.lineTo(sx(r.x-sa*L),sy(r.y+ca*L));c.stroke();
+  c.lineWidth=2.5;c.beginPath();c.moveTo(sx(r.x),sy(r.y));c.lineTo(sx(r.x+ca*1.3),sy(r.y+sa*1.3));c.stroke();c.lineCap='butt';
+  c.fillStyle='#3fd8c6';c.fillText('RHS',sx(r.x-ca*0.9),sy(r.y-sa*0.9)+4);
+}
+const toW=e=>{const b=cv.getBoundingClientRect();return [(e.clientX-b.left)/b.width*RW,(1-(e.clientY-b.top)/b.height)*RH]};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function snapRis(p){let best=null;walls.forEach((wl,i)=>{if(wl.m==='m')return;const [ax,ay]=wl.a,[bx,by]=wl.b,vx=bx-ax,vy=by-ay,l2=vx*vx+vy*vy;let t=clamp(((p[0]-ax)*vx+(p[1]-ay)*vy)/l2,0.05,0.95);const qx=ax+t*vx,qy=ay+t*vy,d=Math.hypot(p[0]-qx,p[1]-qy);if(!best||d<best.d){let n=[-vy,vx];const nl=Math.hypot(...n);n=[n[0]/nl,n[1]/nl];if((p[0]-qx)*n[0]+(p[1]-qy)*n[1]<0)n=[-n[0],-n[1]];best={d,x:qx,y:qy,n,i}}});const s=st.ris;s.x=best.x;s.y=best.y;s.n=best.n;s.w=best.i}
+let drag=null,pend=0;const later=()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;render()})};
+cv.addEventListener('pointerdown',e=>{const p=toW(e),r=st.rhs;const near=(x,y)=>Math.hypot(p[0]-x,p[1]-y)<1.1;
+  if(near(r.x,r.y))drag='rhs';else if(st.ris.on&&near(st.ris.x,st.ris.y))drag='ris';else{const i=st.users.findIndex(u=>near(u[0],u[1]));drag=i>=0?i:'rhs'}
+  cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';move(e)});
+function move(e){if(drag===null)return;const p=toW(e);if(drag==='rhs'){st.rhs.x=clamp(p[0],0.3,RW-0.3);st.rhs.y=clamp(p[1],0.3,RH-0.3)}else if(drag==='ris')snapRis(p);else st.users[drag]=[clamp(p[0],0.3,RW-0.3),clamp(p[1],0.3,RH-0.3)];later()}
+cv.addEventListener('pointermove',move);
+const up=()=>{drag=null;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+$('#rmA').addEventListener('input',e=>{st.ang=+e.target.value*D2R;later()});
+seg('#rmN',v=>{st.N=+v;render()});
+seg('#rmR',v=>{st.ris.on=+v;if(st.ris.on)snapRis([12.6,10.8]);render()});
+new ResizeObserver(()=>{if(cv.clientWidth)render()}).observe(cv);
+}
+
+/* ================= BEAM CHASE GAME ================= */
+{
+const cv=$('#gmCv'),O=$('#gmO');
+const SH=[{bw:4,n:1},{bw:9,n:1},{bw:18,n:1},{bw:6,n:3,sp:24}];
+let g=null,shape=0,aim=0,keys={},best=0;
+try{best=+localStorage.getItem('rhsBeamBest')||0}catch(e){}
+$('#gmB').textContent=best.toFixed(0);
+function setShape(i){shape=i;$$('#gmS button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===i))}
+seg('#gmS',v=>setShape(+v));
+function spawn(){const mode=Math.random();const us=[];
+  if(mode<0.33){const c=(Math.random()-0.5)*90;for(let i=0;i<5;i++)us.push({a:c+(Math.random()-0.5)*14,r:0.55+Math.random()*0.35,v:(Math.random()-0.5)*6})}
+  else if(mode<0.66){for(let i=0;i<4;i++)us.push({a:-60+i*40+(Math.random()-0.5)*8,r:0.5+Math.random()*0.4,v:(Math.random()-0.5)*14})}
+  else{const c=(Math.random()-0.5)*40;for(let i=0;i<3;i++)us.push({a:c+(i-1)*24,r:0.6+Math.random()*0.3,v:(Math.random()-0.5)*5});us.push({a:(Math.random()-0.5)*130,r:0.7,v:(Math.random()-0.5)*20})}
+  return us}
+function start(){g={t:40,sc:0,us:spawn(),next:8,last:performance.now()};O.style.display='none';cv.focus();anim.add(step)}
+$('#gmGo').addEventListener('click',start);
+function gain(da){const s=SH[shape];let G=0;for(let k=0;k<s.n;k++){const off=s.n>1?(k-1)*s.sp:0;const d=da-off;G+=Math.exp(-2.77*(d/s.bw)**2)}return G*(4/(s.bw*s.n))}
+function step(){
+  const now=performance.now(),dt=Math.min(0.05,(now-g.last)/1000);g.last=now;
+  if(keys.ArrowLeft)aim-=70*dt;if(keys.ArrowRight)aim+=70*dt;aim=Math.max(-75,Math.min(75,aim));
+  g.t-=dt;g.next-=dt;if(g.next<=0){g.us=spawn();g.next=8}
+  let tot=0;
+  for(const u of g.us){u.a+=u.v*dt;if(Math.abs(u.a)>72){u.v*=-1;u.a=Math.sign(u.a)*72}
+    const G=gain(u.a-aim),snr=400*G/(u.r*u.r);u.rate=Math.min(8,Math.log2(1+snr));tot+=u.rate}
+  g.sc+=tot*dt;$('#gmT').textContent=Math.max(0,g.t).toFixed(1);$('#gmSc').textContent=g.sc.toFixed(0);
+  draw();
+  if(g.t<=0){anim.delete(step);const nb=g.sc>best;if(nb){best=g.sc;try{localStorage.setItem('rhsBeamBest',best)}catch(e){}}$('#gmB').textContent=best.toFixed(0);
+    $('#gmOt').textContent=(nb?'New best: ':'Score: ')+g.sc.toFixed(0)+' Gbit';$('#gmOs').textContent='Tip: switch to Strip when users bunch up, back to Full for a lone user far away, and Stripes when they spread evenly.';$('#gmGo').textContent='Play again';O.style.display='flex'}
+}
+function draw(){
+  const f=fit(cv);if(!f)return;const {c,w,h}=f;c.fillStyle='#000';c.fillRect(0,0,w,h);
+  const ox=w/2,oy=h-16,R=Math.min(h-30,w/2-10);
+  c.strokeStyle='#1f1f22';c.lineWidth=1;for(let k=1;k<=4;k++){c.beginPath();c.arc(ox,oy,R*k/4,PI+0.2,2*PI-0.2);c.stroke()}
+  const s=SH[shape];
+  for(let k=0;k<s.n;k++){const a=(aim+(s.n>1?(k-1)*s.sp:0))*D2R,hw=s.bw*1.1*D2R;
+    const gr=c.createRadialGradient(ox,oy,0,ox,oy,R);const str=Math.min(1,4/s.bw/s.n*1.6);gr.addColorStop(0,`rgba(63,216,198,${0.55*str+0.2})`);gr.addColorStop(1,'rgba(63,216,198,0)');
+    c.fillStyle=gr;c.beginPath();c.moveTo(ox,oy);c.arc(ox,oy,R*1.05,-PI/2+a-hw,-PI/2+a+hw);c.closePath();c.fill()}
+  c.fillStyle='#3fd8c6';c.fillRect(ox-w*0.12,oy,w*0.24,6);
+  c.font='600 13px Inter,sans-serif';c.textAlign='center';
+  if(g)for(const u of g.us){const a=u.a*D2R,x=ox+R*u.r*Math.sin(a),y=oy-R*u.r*Math.cos(a),q=(u.rate||0)/8;
+    c.fillStyle=`rgba(63,216,198,${0.15+0.5*q})`;c.beginPath();c.arc(x,y,10+16*q,0,7);c.fill();
+    c.fillStyle=q>0.15?'#fff':'#6e6e73';c.beginPath();c.arc(x,y,7,0,7);c.fill()}
+  c.fillStyle='#a1a1a6';c.textAlign='left';c.fillText(['Full panel','Rectangle','Strip','Stripes'][shape],12,22);
+}
+cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=b.height-16-(e.clientY-b.top);aim=Math.max(-75,Math.min(75,Math.atan2(x,Math.max(1,y))/D2R))});
+cv.addEventListener('pointerdown',e=>cv.dispatchEvent(new PointerEvent('pointermove',e)));
+cv.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){keys[e.key]=1;e.preventDefault()}if('1234'.includes(e.key)&&e.key.length===1)setShape(+e.key-1)});
+cv.addEventListener('keyup',e=>{keys[e.key]=0});
+hero.game={stop(){if(g&&g.t>0){anim.delete(step);g=null;O.style.display='flex'}}};
+new ResizeObserver(draw).observe(cv);
+}
+
+/* ================= ROUTER ================= */
+{
+const pages=$$('.page').map(p=>p.id);
+function route(){
+  let h=location.hash.slice(1);if(!pages.includes(h))h='overview';
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id===h));
+  $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));
+  const cur=$(`#tabs a[href="#${h}"]`);cur&&cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  anim.clear();if(hero.game)hero.game.stop();
+  if(h==='overview'){hero.scroll();RM?hero.draw(0):anim.add(hero.draw)}
+  if(h==='metasurfaces')hero.snell.start();
+  if(h==='inside')hero.leaky.start();
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+}
+</script>
+</body>
+</html>
