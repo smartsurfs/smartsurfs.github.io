@@ -164,6 +164,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.hero{height:auto}.stick{position:relative;top:0}}
+.drawbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:-4px 0 14px}.drawbar .seg{margin:0}.drawbar .ghost{font:inherit;font-size:14px;padding:7px 14px;border-radius:980px;border:1px solid rgba(255,255,255,.28);background:none;color:inherit;cursor:pointer}.drawbar .ghost:hover{border-color:var(--x,#3fd8c6)}
 </style>
 </head>
 <body>
@@ -393,12 +394,13 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
 <p class="lede" style="margin-top:22px">Every surface so far uses its whole area all the time. A shape-adaptive RHS treats the <b>shape of the radiating area</b> as something to control. The panel never bends or folds. A low-power switching network simply decides <b>which elements radiate</b>, and the same hardware becomes a rectangle, a strip, an L, a U or a ring.</p>
 <div class="demo">
 <div><div class="stage" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;background:#1c1c1e">
-<div style="background:#000;position:relative"><canvas id="shM" style="aspect-ratio:1/1;cursor:pointer;touch-action:none"></canvas><span class="lab" style="left:12px;top:8px">Active elements</span></div>
+<div style="background:#000;position:relative"><canvas id="shM" style="aspect-ratio:1/1;cursor:crosshair;touch-action:none"></canvas><span class="lab" style="left:12px;top:8px">Active elements</span></div>
 <div style="background:#000;position:relative"><canvas id="shP" style="aspect-ratio:1/1"></canvas><span class="lab" style="left:12px;top:8px">Beam pattern</span></div>
 </div>
-<p class="cap">Left: a 10 by 10 wavelength panel with 3,600 elements spaced λ/6, fed from the middle of its left edge. Right: the radiation pattern over all directions, brightest at the beam. Pick a shape, or draw on the panel to make your own. The cross marks straight out from the panel and the circle edge is the horizon.</p></div>
+<p class="cap">Left: a 10 by 10 wavelength panel with 3,600 elements spaced λ/6, fed from the middle of its left edge. Right: the radiation pattern over all directions, brightest at the beam. Pick a shape, or choose Draw to start from a blank panel and make your own. Dragging on any shape edits it. The cross marks straight out from the panel and the circle edge is the horizon.</p></div>
 <div class="ctl">
 <div class="seg" id="shS"></div>
+<div class="drawbar" id="shDb" hidden><div class="seg" id="shD"><button data-v="1" aria-pressed="true">Draw</button><button data-v="0" aria-pressed="false">Erase</button></div><button type="button" class="ghost" id="shClr">Clear</button><button type="button" class="ghost" id="shFill">Fill all</button></div>
 <label for="shT">Beam elevation<output id="shTo"></output></label><input type="range" id="shT" min="0" max="50" value="20">
 <label for="shA">Beam azimuth<output id="shAo"></output></label><input type="range" id="shA" min="0" max="355" step="5" value="0">
 <div class="read"><div><b id="shN">900</b><span>active elements</span></div><div><b id="shG">0 dB</b><span>peak gain vs full panel</span></div><div><b id="shW">0°</b><span>beam width, across and along</span></div></div>
@@ -921,7 +923,7 @@ function run(full_too){
   const [wu,wv]=n?width(pat,r.mx,r.pk):[0,0];
   res={mx:r.mx,gain,n};
   $('#shN').textContent=n.toLocaleString('en-US');$('#shG').textContent=n?fmt(gain,1)+' dB':'—';$('#shW').textContent=n?`${wu.toFixed(1)}° / ${wv.toFixed(1)}°`:'—';
-  const msg={full:'All 3,600 elements radiate: the narrowest, strongest beam, but nothing is left for other jobs.',rect:'A compact square: a clean main lobe about twice as wide as the full panel, for about 6 dB less gain.',strip:'Long and thin: narrow along its length, wide across it. Good for users lined up along the strip.',L:'Two arms across the whole panel keep the beam narrow with a quarter of the elements, at the cost of cross-shaped sidelobe ridges.',U:'A wide outline with an empty middle: narrow beam, higher sidelobes, strong at separating users in a hotspot.',diag:'An oriented band gives an oriented beam: narrow along one diagonal, wide along the other.',stripes:'Stripes two wavelengths apart create grating lobes, extra beams that can serve several directions at once.',ring:'A ring spreads 900 elements over a wide outline, which sharpens the beam and helps separate close users.',custom:'Draw on the panel: drag to switch elements on, start on an active element to erase.'};
+  const msg={full:'All 3,600 elements radiate: the narrowest, strongest beam, but nothing is left for other jobs.',rect:'A compact square: a clean main lobe about twice as wide as the full panel, for about 6 dB less gain.',strip:'Long and thin: narrow along its length, wide across it. Good for users lined up along the strip.',L:'Two arms across the whole panel keep the beam narrow with a quarter of the elements, at the cost of cross-shaped sidelobe ridges.',U:'A wide outline with an empty middle: narrow beam, higher sidelobes, strong at separating users in a hotspot.',diag:'An oriented band gives an oriented beam: narrow along one diagonal, wide along the other.',stripes:'Stripes two wavelengths apart create grating lobes, extra beams that can serve several directions at once.',ring:'A ring spreads 900 elements over a wide outline, which sharpens the beam and helps separate close users.',custom:n?'Your shape. Keep drawing, or switch to Erase to switch elements off. The beam updates as you go.':'Drag across the black panel to switch elements on. The beam appears as soon as elements radiate.'};
   $('#shMsg').textContent=msg[cur];
   drawM();drawP();
 }
@@ -938,15 +940,23 @@ function drawP(){const f=fit(cvP);if(!f||!res.n){if(f){f.c.fillStyle='#000';f.c.
   oc.putImageData(im,0,0);const pad=w*0.07;c.imageSmoothingEnabled=true;c.drawImage(off,pad,pad,w-2*pad,h-2*pad);
   c.strokeStyle='#3a3a3c';c.lineWidth=1;c.beginPath();c.arc(w/2,h/2,(w-2*pad)/2,0,7);c.stroke();
   c.fillStyle='#6e6e73';c.font='500 12px Inter,sans-serif';c.textAlign='center';c.strokeStyle='rgba(255,255,255,.35)';c.beginPath();c.moveTo(w/2-6,h/2);c.lineTo(w/2+6,h/2);c.moveTo(w/2,h/2-6);c.lineTo(w/2,h/2+6);c.stroke();}
-seg('#shS',v=>{cur=v;mask=v==='custom'?custom:maskOf(v);if(v!=='custom')custom=mask.slice();run(false)});
+const showBar=()=>{$('#shDb').hidden=cur!=='custom'};
+seg('#shS',v=>{cur=v;if(v==='custom'){custom=new Uint8Array(N*N);mask=custom;setPen(1)}else mask=maskOf(v);showBar();run(false)});
+let pen=1;const setPen=v=>{pen=v;$$('#shD button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))};
+seg('#shD',v=>setPen(+v));
+$('#shClr').addEventListener('click',()=>{custom.fill(0);run(false)});
+$('#shFill').addEventListener('click',()=>{custom.fill(1);setPen(0);run(false)});
 let pend=0;const rerun=()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;run(false)})};
 ['#shT','#shA'].forEach(s=>$(s).addEventListener('input',()=>{holo();if(pend)return;pend=requestAnimationFrame(()=>{pend=0;run(true)})}));
-let painting=null;
+let painting=null,last=-1;
 const cell=e=>{const r=cvM.getBoundingClientRect(),pad=r.width*0.07,cs=(r.width-2*pad)/N;const x=Math.floor((e.clientX-r.left-pad)/cs),y=N-1-Math.floor((e.clientY-r.top-pad)/cs);return x>=0&&x<N&&y>=0&&y<N?y*N+x:-1};
-const paint=e=>{const i=cell(e);if(i<0)return;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=i%N+dx,y=(i/N|0)+dy;if(x>=0&&x<N&&y>=0&&y<N)custom[y*N+x]=painting}drawM();rerun()};
-cvM.addEventListener('pointerdown',e=>{if(cur!=='custom'){cur='custom';custom=mask.slice();mask=custom;$$('#shS button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='custom'))}const i=cell(e);if(i<0)return;painting=custom[i]?0:1;cvM.setPointerCapture(e.pointerId);paint(e)});
+const dab=i=>{for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const x=i%N+dx,y=(i/N|0)+dy;if(x>=0&&x<N&&y>=0&&y<N)custom[y*N+x]=painting}};
+const paint=e=>{const i=cell(e);if(i<0){last=-1;return}
+  if(last<0)dab(i);else{const x0=last%N,y0=last/N|0,x1=i%N,y1=i/N|0,n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0),1);for(let k=1;k<=n;k++)dab(Math.round(y0+(y1-y0)*k/n)*N+Math.round(x0+(x1-x0)*k/n))}
+  last=i;drawM();rerun()};
+cvM.addEventListener('pointerdown',e=>{if(cur!=='custom'){cur='custom';custom=mask.slice();mask=custom;setPen(custom[cell(e)]?0:1);showBar();$$('#shS button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='custom'))}const i=cell(e);if(i<0)return;e.preventDefault();painting=pen;last=-1;cvM.setPointerCapture(e.pointerId);paint(e)});
 cvM.addEventListener('pointermove',e=>{if(painting!==null)paint(e)});
-const end=()=>{painting=null};cvM.addEventListener('pointerup',end);cvM.addEventListener('pointercancel',end);
+const end=()=>{painting=null;last=-1};cvM.addEventListener('pointerup',end);cvM.addEventListener('pointercancel',end);
 holo();
 const sro=new ResizeObserver(()=>{if(!full&&cvM.clientWidth)run(true);else{drawM();drawP()}});sro.observe(cvM);
 
