@@ -153,6 +153,7 @@ input[type=range]:focus-visible,button:focus-visible,a:focus-visible{outline:2px
 .authors div{background:var(--card);border-radius:20px;padding:22px}
 .authors b{font-family:var(--d);font-size:21px;display:block}
 .authors span{color:var(--mute);font-size:15px}
+.av{display:flex;align-items:center;justify-content:center;width:88px;height:88px;border-radius:50%;object-fit:cover;margin-bottom:14px;background:linear-gradient(135deg,#0b2a27,#3fd8c6);color:#00110f;font:700 28px var(--d);font-style:normal}
 footer{background:var(--alt);color:var(--mute);font-size:14px}
 footer .in{display:grid;gap:14px}
 footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
@@ -180,7 +181,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
 <a href="#future">Future</a>
 <a href="#paper">Paper</a>
 </div>
-<a class="pill" href="#paper">Read the survey</a>
+<a class="pill" href="https://arxiv.org/abs/2612.12230">Read the survey</a>
 </div></nav>
 
 <main>
@@ -192,7 +193,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
 <div class="kick">Reconfigurable Holographic Surfaces</div>
 <h1>Radio, written like light.</h1>
 <p class="lede">A thin surface of thousands of tiny elements that draws its own radio beams with a hologram.</p>
-<div class="hbtn"><a class="pill" href="#holography">See how it works</a><a class="pill ghost" href="#shape">Try shape adaptation</a></div>
+<div class="hbtn"><a class="pill" href="#holography">See how it works</a><a class="pill ghost" href="https://arxiv.org/abs/2612.12230">Read the paper on arXiv</a></div>
 </div>
 <div class="caps" id="caps">
 <div class="on"><b>Thousands of elements.</b>Each one a switch smaller than a quarter wavelength.</div>
@@ -544,15 +545,17 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
 <div class="kick">The survey</div>
 <h2 style="max-width:18ch">From Reconfigurable Intelligent Surfaces to Reconfigurable Holographic Surfaces</h2>
 <p class="lede" style="margin-top:22px">A comprehensive survey for future wireless networks. It traces the path from optical holography and metamaterials, through the RIS era, to holographic transceivers, with a step-by-step design tutorial, a dedicated chapter on shape-adaptive RHS and AI, prototypes, applications, standards and open problems.</p>
+<div class="hbtn" style="justify-content:flex-start;margin-top:28px"><a class="pill" href="https://arxiv.org/abs/2612.12230">Read on arXiv</a><a class="pill ghost" href="https://arxiv.org/pdf/2612.12230">Download PDF</a></div>
 <div class="authors">
-<div><b>Jalal Jalali</b><span>Corresponding author. Centre for Telecommunications Studies, PUC-Rio, and JuliaSpace LLC, Chicago</span></div>
-<div><b>Mostafa Darabi</b><span>Wireless Communication Research Group, JuliaSpace LLC, Chicago</span></div>
-<div><b>Rodrigo C. de Lamare</b><span>Centre for Telecommunications Studies, PUC-Rio, Rio de Janeiro</span></div>
-<div><b>Marco Di Renzo</b><span>CNRS and CentraleSupélec, Université Paris-Saclay, and King's College London</span></div>
+<div><img class="av" src="images/jalali.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'JJ'}))"><b>Jalal Jalali</b><span>Corresponding author. Centre for Telecommunications Studies, PUC-Rio, and JuliaSpace LLC, Chicago</span></div>
+<div><img class="av" src="images/darabi.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'MD'}))"><b>Mostafa Darabi</b><span>Wireless Communication Research Group, JuliaSpace LLC, Chicago</span></div>
+<div><img class="av" src="images/delamare.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'RL'}))"><b>Rodrigo C. de Lamare</b><span>Centre for Telecommunications Studies, PUC-Rio, Rio de Janeiro</span></div>
+<div><img class="av" src="images/direnzo.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'MR'}))"><b>Marco Di Renzo</b><span>CNRS and CentraleSupélec, Université Paris-Saclay, and King's College London</span></div>
 </div>
 </div></div>
 <div class="band"><div class="in">
 <h2>Inside the survey.</h2>
+<div class="prose" style="margin-top:20px"><p>J. Jalali, M. Darabi, R. C. de Lamare and M. Di Renzo, “From Reconfigurable Intelligent Surfaces to Reconfigurable Holographic Surfaces: A Comprehensive Survey for Future Wireless Networks,” arXiv:2612.12230 [eess.SP], Dec. 2026. <a href="https://arxiv.org/abs/2612.12230">arxiv.org/abs/2612.12230</a></p><button class="pill ghost" id="cite" style="min-height:40px">Copy BibTeX</button></div>
 <div class="steps" id="toc"></div>
 </div></div>
 <div class="band alt"><div class="in">
@@ -566,7 +569,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 20px}
 <footer class="band"><div class="in">
 <div class="row"><b style="color:var(--ink);font-family:var(--d);font-size:17px">Reconfigurable Holographic Surfaces</b></div>
 <div class="row"><a href="#overview">Overview</a><a href="#origins">Origins</a><a href="#metasurfaces">Metasurfaces</a><a href="#holography">Holography</a><a href="#inside">Inside an RHS</a><a href="#shape">Shape-adaptive</a><a href="#ai">AI</a><a href="#play">Play</a><a href="#applications">Applications</a><a href="#future">Future</a><a href="#paper">Paper</a></div>
-<p style="margin:0">Interactive figures use simplified models for teaching, such as independent elements and free-space propagation. The survey gives the full analysis. Based on the survey by J. Jalali, M. Darabi, R. C. de Lamare and M. Di Renzo. Supported by FAPESP under Grant 2024/14280-0.</p>
+<p style="margin:0">Interactive figures use simplified models for teaching, such as independent elements and free-space propagation. The survey gives the full analysis. Based on the survey by J. Jalali, M. Darabi, R. C. de Lamare and M. Di Renzo, <a href="https://arxiv.org/abs/2612.12230">arXiv:2612.12230</a>. Supported by FAPESP under Grant 2024/14280-0.</p>
 </div></footer>
 
 <span id="probe" style="display:none"></span>
@@ -1173,6 +1176,12 @@ hero.game={stop(){if(g&&g.t>0){anim.delete(step);g=null;O.style.display='flex'}}
 new ResizeObserver(draw).observe(cv);
 }
 
+{const b=document.getElementById('cite');const bib=`@article{jalali2026ris2rhs,
+  title={From Reconfigurable Intelligent Surfaces to Reconfigurable Holographic Surfaces: A Comprehensive Survey for Future Wireless Networks},
+  author={Jalali, Jalal and Darabi, Mostafa and de Lamare, Rodrigo C. and Di Renzo, Marco},
+  journal={arXiv preprint arXiv:2612.12230},
+  year={2026}
+}`;b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(bib);b.textContent='Copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy BibTeX',1800)})}
 /* ================= ROUTER ================= */
 {
 const pages=$$('.page').map(p=>p.id);
