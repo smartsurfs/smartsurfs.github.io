@@ -198,8 +198,8 @@ body{overflow-x:hidden}
 .fnote{margin:18px 0 0;max-width:70ch;font-size:14px;color:var(--mute)}
 @media(max-width:600px){.fb span{display:none}}
 @media(max-width:900px) and (pointer:coarse){
-.tabs{scroll-snap-type:x mandatory;padding-inline:calc(50% - 40px);scroll-padding-inline:0;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 70%,transparent 96%);mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 70%,transparent 96%)}
-.tabs a{scroll-snap-align:center;opacity:calc(.45 + .55*var(--near,0))}
+.tabs{padding-inline:calc(50% - 40px);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;-webkit-mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 70%,transparent 96%);mask:linear-gradient(90deg,transparent 4%,#000 30%,#000 70%,transparent 96%)}
+.tabs a{opacity:calc(.45 + .55*var(--near,0));transition:none}
 .tabs a[aria-current]{opacity:1}
 }
 #navPaper.here{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
@@ -1256,15 +1256,23 @@ addEventListener('resize',()=>moveInd($('#tabs a[aria-current]')));document.font
 /* phones: the tab bar is a snapping picker; the tab that settles in the centre opens */
 const snapMQ=matchMedia('(max-width:900px) and (pointer:coarse)');function snapTabs(){return snapMQ.matches}
 let tabProg=0;function centerTab(a,smooth){const t=$('#tabs');tabProg=performance.now();t.scrollTo({left:a.offsetLeft+a.offsetWidth/2-t.clientWidth/2,behavior:smooth?'smooth':'auto'})}
-(()=>{const t=$('#tabs');let tm=0,touching=false;
-  const pick=()=>{if(!snapTabs()||touching)return;if(performance.now()-tabProg<700)return;
-    const c=t.scrollLeft+t.clientWidth/2;let best=null,bd=1e9;$$('#tabs a').forEach(a=>{const d=Math.abs(a.offsetLeft+a.offsetWidth/2-c);if(d<bd){bd=d;best=a}});
-    if(best&&!best.hasAttribute('aria-current')){location.hash=best.getAttribute('href')}};
-  t.addEventListener('touchstart',()=>{touching=true;tabProg=0},{passive:true});
-  t.addEventListener('touchend',()=>{touching=false;clearTimeout(tm);tm=setTimeout(pick,180)},{passive:true});
-  t.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(pick,180)},{passive:true});
-  const live=()=>{if(!snapTabs())return;const c=t.scrollLeft+t.clientWidth/2;$$('#tabs a').forEach(a=>{const d=Math.abs(a.offsetLeft+a.offsetWidth/2-c);a.style.setProperty('--near',Math.max(0,1-d/90).toFixed(2))})};
-  t.addEventListener('scroll',live,{passive:true});addEventListener('resize',live);setTimeout(live,300);
+(()=>{const t=$('#tabs');let tm=0,touching=false,lastNear=null,raf=0;
+  // haptic tick: Vibration API (Android), iOS 18+ Safari switch trick
+  const sw=document.createElement('label');sw.setAttribute('aria-hidden','true');sw.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';sw.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(sw);
+  const tick=()=>{try{if(navigator.vibrate){navigator.vibrate(6);return}sw.click()}catch(_){}};
+  const nearest=()=>{const c=t.scrollLeft+t.clientWidth/2;let best=null,bd=1e9;$$('#tabs a').forEach(a=>{const d=Math.abs(a.offsetLeft+a.offsetWidth/2-c);if(d<bd){bd=d;best=a}});return best};
+  const settle=()=>{if(!snapTabs()||touching)return;const a=nearest();if(!a)return;
+    const target=a.offsetLeft+a.offsetWidth/2-t.clientWidth/2;
+    if(Math.abs(t.scrollLeft-target)>2){tabProg=performance.now();t.scrollTo({left:target,behavior:'smooth'})}
+    if(!a.hasAttribute('aria-current'))setTimeout(()=>{location.hash=a.getAttribute('href')},120)};
+  const live=()=>{raf=0;if(!snapTabs())return;const c=t.scrollLeft+t.clientWidth/2;let best=null,bd=1e9;
+    $$('#tabs a').forEach(a=>{const d=Math.abs(a.offsetLeft+a.offsetWidth/2-c);a.style.setProperty('--near',Math.max(0,1-d/90).toFixed(2));if(d<bd){bd=d;best=a}});
+    if(best!==lastNear){if(lastNear&&(touching||performance.now()-tabProg>700))tick();lastNear=best}};
+  t.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(live);if(performance.now()-tabProg<700)return;clearTimeout(tm);if(!('onscrollend' in window))tm=setTimeout(settle,260)},{passive:true});
+  if('onscrollend' in window)t.addEventListener('scrollend',()=>{if(performance.now()-tabProg<700)return;clearTimeout(tm);tm=setTimeout(settle,300)});
+  t.addEventListener('touchstart',()=>{touching=true;tabProg=0;clearTimeout(tm)},{passive:true});
+  t.addEventListener('touchend',()=>{touching=false;clearTimeout(tm);tm=setTimeout(settle,'onscrollend' in window?600:320)},{passive:true});
+  addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(live)});setTimeout(live,300);
 })();
 addEventListener('hashchange',route);route();
 /* swipe left/right to change chapter on touch screens */
