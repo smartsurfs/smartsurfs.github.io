@@ -196,6 +196,11 @@ body{overflow-x:hidden}
 .fs{margin-top:4px!important}.foot .pw{gap:10px}.foot .pw .sep{opacity:.6}.pwj{display:inline-flex;align-items:center;gap:8px;color:inherit}.pwj:hover{text-decoration:none}
 .fnote{margin:18px 0 0;max-width:70ch;font-size:14px;color:var(--mute)}
 @media(max-width:600px){.fb span{display:none}}
+@media(max-width:900px) and (pointer:coarse){
+.tabs{scroll-snap-type:x mandatory;padding-inline:calc(50% - 40px);scroll-padding-inline:0;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.tabs a{scroll-snap-align:center;opacity:calc(.45 + .55*var(--near,0))}
+.tabs a[aria-current]{opacity:1}
+}
 </style>
 </head>
 <body>
@@ -1234,7 +1239,7 @@ function route(){
   let h=location.hash.slice(1);if(!pages.includes(h))h='overview';
   $$('.page').forEach(p=>p.classList.toggle('on',p.id===h));
   $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h));$('#navPaper').style.display=h==='paper'?'none':'';
-  const cur=$(`#tabs a[href="#${h}"]`);cur&&cur.scrollIntoView({block:'nearest',inline:'nearest'});moveInd(cur);
+  const cur=$(`#tabs a[href="#${h}"]`);if(cur){if(snapTabs())centerTab(cur,route.done);else cur.scrollIntoView({block:'nearest',inline:'nearest'})}moveInd(cur);
   if(route.done){const b=$('#bar');b.classList.remove('run');void b.offsetWidth;b.classList.add('run')}route.done=1;
   anim.clear();if(hero.game)hero.game.stop();
   if(h==='overview'){hero.scroll();RM?hero.draw(0):anim.add(hero.draw)}
@@ -1245,6 +1250,20 @@ function route(){
 function moveInd(a){const i=$('.ind');if(!i)return;if(!a){i.style.width='0';return}i.style.width=(a.offsetWidth-16)+'px';i.style.transform=`translateX(${a.offsetLeft+8}px)`;i.classList.add('go');clearTimeout(moveInd.t);moveInd.t=setTimeout(()=>i.classList.remove('go'),500)}
 $$('#tabs a').forEach(a=>a.dataset.t=a.textContent);
 addEventListener('resize',()=>moveInd($('#tabs a[aria-current]')));document.fonts&&document.fonts.ready.then(()=>moveInd($('#tabs a[aria-current]')));
+
+/* phones: the tab bar is a snapping picker; the tab that settles in the centre opens */
+const snapMQ=matchMedia('(max-width:900px) and (pointer:coarse)');function snapTabs(){return snapMQ.matches}
+let tabProg=0;function centerTab(a,smooth){const t=$('#tabs');tabProg=performance.now();t.scrollTo({left:a.offsetLeft+a.offsetWidth/2-t.clientWidth/2,behavior:smooth?'smooth':'auto'})}
+(()=>{const t=$('#tabs');let tm=0,touching=false;
+  const pick=()=>{if(!snapTabs()||touching)return;if(performance.now()-tabProg<700)return;
+    const c=t.scrollLeft+t.clientWidth/2;let best=null,bd=1e9;$$('#tabs a').forEach(a=>{const d=Math.abs(a.offsetLeft+a.offsetWidth/2-c);if(d<bd){bd=d;best=a}});
+    if(best&&!best.hasAttribute('aria-current')){location.hash=best.getAttribute('href')}};
+  t.addEventListener('touchstart',()=>{touching=true;tabProg=0},{passive:true});
+  t.addEventListener('touchend',()=>{touching=false;clearTimeout(tm);tm=setTimeout(pick,180)},{passive:true});
+  t.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(pick,180)},{passive:true});
+  const live=()=>{if(!snapTabs())return;const c=t.scrollLeft+t.clientWidth/2;$$('#tabs a').forEach(a=>{const d=Math.abs(a.offsetLeft+a.offsetWidth/2-c);a.style.setProperty('--near',Math.max(0,1-d/90).toFixed(2))})};
+  t.addEventListener('scroll',live,{passive:true});addEventListener('resize',live);setTimeout(live,300);
+})();
 addEventListener('hashchange',route);route();
 /* swipe left/right to change chapter on touch screens */
 (()=>{const order=[...$$('#tabs a').map(a=>a.getAttribute('href').slice(1)),'paper'];
